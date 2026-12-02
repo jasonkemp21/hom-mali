@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hom Mali website concept</title>
+<meta name="description" content="A redesign concept for Hom Mali Thai, 417 W North Ave, Chicago. Not the restaurant's live site.">
+<meta name="theme-color" content="#33247a">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Hom Mali website concept">
+<meta property="og:description" content="A redesign concept for Hom Mali Thai by Jason Kemp. Not the restaurant's live site. Nothing here takes an order or a payment.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Sarabun:wght@400;500;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2333247a'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='17' fill='%23efbe33'%3EHM%3C/text%3E%3C/svg%3E">
+<style>
+/* Hom Mali concept. Colours come from the restaurant: the gold of its rice-stalk logo, the butterfly pea purple
+   of its chor muang dumplings, and jasmine white. Type is Chonburi and Sarabun, two families drawn for Thai and
+   Latin together, so the Thai names and the English ones sit in the same hand. The one pattern is pha khao ma,
+   the checked cotton cloth found in every Thai household. */
+:root {
+  --paper: #ffffff;
+  --wall: #f3f1f9;         /* jasmine white with a breath of anchan */
+  --wall-2: #e4e0f1;
+  --ink: #1c1638;
+  --grey: #5d5873;
+  --line: #d9d5e6;
+  --red: #33247a;          /* anchan, the butterfly pea flower. The brand colour. (The name is kept so shared panels pick it up.) */
+  --red-dark: #231859;
+  --ochre: #efbe33;        /* marigold: the gold of the logo */
+  --gold-dark: #b98a0f;
+  --ok: #1f7a4a;           /* kaffir lime leaf */
+  --chili: #c8322b;
+  --display: 'Chonburi', 'Sarabun', Georgia, serif;
+  --text: 'Sarabun', 'Noto Sans Thai', system-ui, sans-serif;
+  --max: 1200px;
+  --pad: clamp(20px, 4.6vw, 56px);
+  --sq: 9px;                           /* one square of the pha khao ma check */
+  --trim: calc(var(--sq) * 3);
+  --head: 99px;
+  --gap: clamp(60px, 8vw, 112px);
+  --plaid: repeating-linear-gradient(0deg, transparent 0 calc(var(--sq) * 1.3), var(--ochre) calc(var(--sq) * 1.3) calc(var(--sq) * 1.7), transparent calc(var(--sq) * 1.7) calc(var(--sq) * 6)),
+           repeating-linear-gradient(90deg, transparent 0 calc(var(--sq) * 2.75), var(--ochre) calc(var(--sq) * 2.75) calc(var(--sq) * 3.25), transparent calc(var(--sq) * 3.25) calc(var(--sq) * 6)),
+           repeating-linear-gradient(90deg, rgba(51, 36, 122, .62) 0 var(--sq), transparent var(--sq) calc(var(--sq) * 2)),
+           repeating-linear-gradient(0deg, rgba(51, 36, 122, .62) 0 var(--sq), transparent var(--sq) calc(var(--sq) * 2)), #fff;
+}
+@media (max-width: 760px) { :root { --sq: 7px; --head: 81px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--head) + 16px); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17.5px/1.55 var(--text); -webkit-font-smoothing: antialiased; }
+body.locked { overflow: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, h4, p, dl, dd, ol, ul, figure, address { margin: 0; padding: 0; font-style: normal; }
+ul, ol { list-style: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* type */
+.h-xl, .h-l, .h-m, .h-s { font-family: var(--display); font-weight: 400; letter-spacing: -.005em; text-wrap: balance; }
+.h-xl { font-size: clamp(36px, 5.2vw, 70px); line-height: 1.08; }
+.h-l { font-size: clamp(28px, 3.3vw, 44px); line-height: 1.14; }
+.h-m { font-size: clamp(21px, 2vw, 26px); line-height: 1.22; }
+.h-s { font-size: 18px; line-height: 1.3; letter-spacing: 0; }
+.th { font-family: var(--display); font-weight: 400; letter-spacing: 0; }   /* Thai script */
+.lead { font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; max-width: 34em; }
+.small { font-size: 14.5px; }
+.grey { color: var(--grey); }
+.u { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.u:hover { color: var(--red); }
+.q { font-weight: 600; font-size: 15.5px; margin: 0 0 10px; }
+.note { font-size: 14.5px; color: var(--grey); line-height: 1.5; }
+
+/* layout */
+.wrap { width: 100%; max-width: calc(var(--max) + var(--pad) * 2); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+.page { display: none; }
+.page.on { display: block; }
+.sec { padding: var(--gap) 0; }
+.sec-wall { background: var(--wall); }
+.sec-wine { background: var(--red); color: #fff; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 32px; margin-bottom: clamp(26px, 3.4vw, 44px); }
+.sec-head .lead { margin-top: 12px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
+.cols-top { align-items: start; }
+.cols-wide { grid-template-columns: 5fr 7fr; }
+@media (max-width: 860px) { .cols, .cols-wide { grid-template-columns: 1fr; } }
+.photo { overflow: hidden; background: var(--wall-2); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.r-43 { aspect-ratio: 4/3; } .r-45 { aspect-ratio: 4/5; } .r-32 { aspect-ratio: 3/2; } .r-11 { aspect-ratio: 1; } .r-169 { aspect-ratio: 16/9; }
+.end { height: clamp(52px, 7vw, 92px); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 50px; padding: 0 24px; border-radius: 6px; border: 1.5px solid transparent; font-weight: 700; font-size: 16.5px; line-height: 1.1; white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
+.btn-red { background: var(--red); color: #fff; }
+.btn-red:hover { background: var(--red-dark); }
+.btn-ink { background: var(--ink); color: #fff; }
+.btn-ink:hover { background: #000; }
+.btn-gold { background: var(--ochre); color: var(--ink); }
+.btn-gold:hover { background: #f7cf5c; }
+.btn-white { background: #fff; color: var(--red-dark); }
+.btn-white:hover { background: var(--wall); }
+.btn-line { border-color: currentColor; }
+.btn-line:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.sec-wine .btn-line:hover, .hero .btn-line:hover, .band .btn-line:hover { background: #fff; color: var(--red-dark); border-color: #fff; }
+.btn-s { min-height: 40px; padding: 0 16px; font-size: 15px; }
+.btn-wide { width: 100%; }
+.btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* forms */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.span2 { grid-column: 1 / -1; }
+.field { display: block; }
+.field > span { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
+.field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 10px 13px; border: 1.5px solid #aaa4c4; border-radius: 6px; background: #fff; font: inherit; color: var(--ink); }
+.field textarea { min-height: 104px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(239, 190, 51, .5); }
+.field--err input, .field--err select, .field--err textarea { border-color: #b3261e; background: #fdf3f2; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; }
+.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--red); flex: none; }
+.check.field--err { color: #b3261e; }
+.ok-box { background: #e8f3ec; border-left: 4px solid var(--ok); padding: 14px 16px; font-size: 16px; }
+@media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+
+/* filter chips and small tabs */
+.cats { display: flex; flex-wrap: wrap; gap: 8px; }
+.cats button { min-height: 40px; padding: 0 14px; border: 1.5px solid #aaa4c4; border-radius: 6px; font-size: 15px; font-weight: 600; background: #fff; }
+.cats button:hover { border-color: var(--ink); }
+.cats button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.kempty { padding: 26px 0; color: var(--grey); border-bottom: 1px solid var(--line); }
+
+/* definition rows: hours, facts */
+.facts > div { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.facts > div:first-child { border-top: 2px solid var(--ink); }
+.facts dt { font-weight: 600; }
+.sec-wine .facts > div { border-color: rgba(255, 255, 255, .28); }
+.sec-wine .facts > div:first-child { border-top-color: #fff; }
+@media (max-width: 560px) { .facts > div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* price rows used by requests and rate lists */
+.rows { border-top: 2px solid var(--ink); }
+.rrow { display: grid; grid-template-columns: 1fr auto auto; gap: 8px 22px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.rrow__name { font-weight: 600; }
+.rrow__name small { display: block; font-weight: 400; color: var(--grey); font-size: 14.5px; margin-top: 2px; }
+.rrow__price { font-weight: 700; font-size: 20px; white-space: nowrap; }
+
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; padding: 13px 20px; border-radius: 6px; font-size: 15.5px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 90; max-width: calc(100vw - 32px); text-align: center; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- header: their own logo on anchan, with the pha khao ma check along the lower edge ---------- */
+.head { position: sticky; top: 0; z-index: 40; height: var(--head); padding-bottom: var(--trim); background: var(--red); color: #fff; }
+.head::after, .plaid { content: ''; display: block; height: var(--trim); background: var(--plaid); }
+.head::after { position: absolute; left: 0; right: 0; bottom: 0; box-shadow: 0 2px 10px rgba(28, 22, 56, .22); }
+.head .wrap { height: 100%; display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); }
+.logo { display: inline-flex; align-items: center; flex: none; }
+.logo img { height: 50px; width: auto; }
+.nav { display: flex; align-items: center; gap: clamp(14px, 1.9vw, 28px); font-size: 16px; font-weight: 600; white-space: nowrap; }
+.nav--right { margin-left: auto; }
+.nav a:not(.btn) { padding: 6px 0; border-bottom: 2px solid transparent; }
+.nav a:not(.btn):hover, .nav a.on:not(.btn) { border-bottom-color: var(--ochre); }
+.head .btn { min-height: 44px; padding: 0 18px; font-size: 15.5px; }
+.menu-btn { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; }
+.menu-btn .ic { width: 26px; height: 26px; }
+@media (max-width: 980px) {
+  .nav--left, .nav--right a:not(.btn) { display: none; }
+  .logo img { height: 42px; }
+  .menu-btn { display: inline-flex; }
+  .nav--right { gap: 6px; }
+}
+
+/* full-screen menu on phones */
+.menu { position: fixed; inset: 0; z-index: 80; background: var(--red); color: #fff; display: flex; flex-direction: column; padding: 12px var(--pad) 28px; transform: translateY(-100%); visibility: hidden; transition: transform .28s ease, visibility 0s .28s; overflow-y: auto; }
+.menu.on { transform: none; visibility: visible; transition: transform .28s ease; }
+.menu__top { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
+.menu__links { margin: 26px 0 auto; display: grid; gap: 2px; }
+.menu__links a { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-family: var(--display); font-size: clamp(27px, 7.6vw, 38px); line-height: 1.5; border-bottom: 1px solid rgba(255, 255, 255, .16); }
+.menu__links a span { font-size: .62em; color: var(--ochre); }
+.menu__foot { margin-top: 28px; display: grid; gap: 14px; font-size: 16px; }
+
+/* ---------- footer ---------- */
+.foot { background: var(--ink); color: #fff; padding: clamp(48px, 6vw, 80px) 0 34px; }
+.foot__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 36px 40px; }
+.foot .logo img { height: 74px; }
+.foot address { margin-top: 18px; line-height: 1.6; color: #d7d3e6; }
+.foot h3 { font-family: var(--text); font-size: 15px; font-weight: 700; color: var(--ochre); margin-bottom: 12px; }
+.foot ul { display: grid; gap: 9px; font-size: 16.5px; }
+.foot ul a:hover, .foot ul button:hover, .foot address a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.foot__fine { margin-top: 48px; padding-top: 20px; border-top: 1px solid #3d3660; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 14.5px; color: #b5b0cc; }
+.foot__fine a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 860px) { .foot__grid { grid-template-columns: 1fr 1fr; } .foot__grid > :first-child { grid-column: 1 / -1; } .foot { padding-bottom: 150px; } }
+
+/* ---------- concept label: always on screen ---------- */
+.concept { position: fixed; z-index: 60; right: 0; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; display: flex; align-items: center; gap: 12px; background: var(--ink); color: #fff; padding: 14px 8px; font-size: 14px; }
+.concept button { writing-mode: vertical-rl; background: var(--ochre); color: var(--ink); font-weight: 700; padding: 12px 6px; border-radius: 4px; }
+.concept button:hover { background: #fff; }
+@media (max-width: 760px) {
+  .concept { top: auto; right: 0; left: 0; bottom: calc(66px + env(safe-area-inset-bottom, 0px)); transform: none; writing-mode: horizontal-tb; justify-content: space-between; padding: 5px 12px 5px 16px; font-size: 13.5px; }
+  .concept button { writing-mode: horizontal-tb; padding: 8px 12px; }
+  body.admin .concept { bottom: 0; padding-bottom: calc(5px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ---------- phone bar: the two things people do ---------- */
+.bookbar { display: none; }
+@media (max-width: 760px) {
+  .bookbar { position: fixed; z-index: 55; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid var(--line); }
+  .bookbar .btn { min-height: 50px; padding: 0 10px; }
+  .toast { bottom: 118px; }
+}
+
+/* ---------- home hero: the name in Thai, and their own table ---------- */
+.hero { position: relative; background: var(--red); color: #fff; overflow: hidden; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: .94fr 1.06fr; gap: clamp(28px, 4.5vw, 72px); align-items: center; padding-top: clamp(36px, 5vw, 72px); padding-bottom: clamp(40px, 5.4vw, 80px); }
+.hero__word { font-family: var(--display); font-size: clamp(74px, 12.2vw, 176px); line-height: 1.12; color: var(--ochre); margin: -.12em 0 .02em -.03em; white-space: nowrap; }
+.hero h1 { font-size: clamp(27px, 3.1vw, 42px); line-height: 1.16; max-width: 15em; }
+.hero .lead { margin-top: 16px; color: #e3def5; }
+.hero .btn-row { margin-top: 26px; }
+.hero .btn-line:hover { background: #fff; color: var(--red-dark); border-color: #fff; }
+.status { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font-size: 16px; font-weight: 600; }
+.status i { width: 10px; height: 10px; border-radius: 50%; background: #a59fc2; flex: none; }
+.status.is-open i { background: #6fd39a; box-shadow: 0 0 0 4px rgba(111, 211, 154, .25); }
+.status.is-break i { background: var(--ochre); box-shadow: 0 0 0 4px rgba(239, 190, 51, .25); }
+.hero__photo { margin: 0; }
+.hero__frame { position: relative; z-index: 0; margin: 0 18px 18px 0; }
+.hero__frame img { width: 100%; aspect-ratio: 960 / 606; object-fit: cover; border: 6px solid #fff; }
+.hero__frame::before { content: ''; position: absolute; inset: 18px -18px -18px 18px; background: var(--plaid); z-index: -1; }
+.hero__photo figcaption { margin-top: 30px; font-size: 14.5px; color: #cfc9e8; }
+@media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .hero__frame img { aspect-ratio: 521 / 606; } }
+
+/* three facts under the hero */
+.tonight { background: var(--wall); border-bottom: 1px solid var(--line); }
+.tonight .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+.tonight .wrap > div { padding: 24px 28px 26px 0; }
+.tonight .wrap > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+.tonight b { display: block; font-family: var(--display); font-weight: 400; font-size: 20px; line-height: 1.25; }
+.tonight span { display: block; margin-top: 5px; font-size: 16px; color: var(--grey); }
+@media (max-width: 860px) {
+  .tonight .wrap { grid-template-columns: 1fr; }
+  .tonight .wrap > div { padding: 16px 0; } .tonight .wrap > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+}
+
+/* ---------- a dish, the way a printed menu sets it: name, leader dots, price. The Thai name sits beside the English one. ---------- */
+.dish { break-inside: avoid; padding: 13px 0; }
+.dish__top { display: flex; align-items: baseline; gap: 8px; }
+.dish__name { font-weight: 700; font-size: 18.5px; line-height: 1.3; }
+.dish__name small { font-weight: 400; font-size: 15.5px; color: var(--grey); margin-left: 6px; }
+.dish__th { font-family: var(--display); font-weight: 400; font-size: 16.5px; color: var(--red); margin-left: 8px; white-space: nowrap; }
+.dish__dots { flex: 1; min-width: 14px; border-bottom: 2px dotted #b3add0; transform: translateY(-4px); }
+.dish__price { font-weight: 700; font-size: 18.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dish__with { display: block; text-align: right; font-size: 13.5px; color: var(--grey); margin-top: -1px; }
+.dish p { margin-top: 3px; color: var(--grey); font-size: 16px; line-height: 1.45; max-width: 46em; }
+.sec-wall .dish__dots { border-bottom-color: #a39cc6; }
+
+/* home: what people order. The Thai name leads. */
+.fav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 5vw, 80px); border-top: 2px solid var(--ink); }
+.fav__item { display: grid; grid-template-columns: 1fr auto; gap: 2px 18px; padding: 20px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.fav__th { grid-column: 1 / -1; font-family: var(--display); font-size: clamp(28px, 3vw, 40px); line-height: 1.3; color: var(--red); }
+.fav__name { font-weight: 700; font-size: 19px; }
+.fav__name small { font-weight: 400; color: var(--grey); font-size: 16px; margin-left: 6px; }
+.fav__price { font-weight: 700; font-size: 19px; }
+.fav__item p { grid-column: 1 / -1; color: var(--grey); font-size: 16px; max-width: 34em; }
+@media (max-width: 860px) { .fav { grid-template-columns: 1fr; } }
+
+/* the purple dumplings */
+.feature { background: #4a2a8a; color: #fff; position: relative; overflow: hidden; }
+.feature .wrap { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: center; padding-top: clamp(56px, 7vw, 100px); padding-bottom: clamp(56px, 7vw, 100px); }
+.feature__th { font-family: var(--display); font-size: clamp(90px, 15vw, 220px); line-height: 1.15; color: #6f4bb8; white-space: nowrap; margin-left: -.04em; }
+.feature .lead { margin-top: 16px; color: #ece6fa; }
+.feature .btn-row { margin-top: 26px; }
+.feature .btn-line:hover { background: #fff; color: #4a2a8a; border-color: #fff; }
+@media (max-width: 860px) { .feature .wrap { grid-template-columns: 1fr; gap: 6px; } .feature__th { font-size: clamp(84px, 27vw, 150px); } }
+
+/* five flavors */
+.flavors { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px solid var(--ink); }
+.flavors div { padding: 22px 16px 8px 0; border-top: 8px solid var(--c); margin-top: -2px; }
+.flavors div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.flavors b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(30px, 3.6vw, 50px); line-height: 1.3; color: var(--c); }
+.flavors span { font-weight: 700; font-size: 17px; }
+@media (max-width: 760px) { .flavors { grid-template-columns: 1fr 1fr; } .flavors div { padding: 14px 12px 12px 0; } .flavors div + div { padding-left: 0; border-left: 0; } .flavors div:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--line); } }
+
+/* press and reviews */
+.press { border-left: 8px solid var(--ochre); padding: 4px 0 4px clamp(18px, 2.4vw, 32px); }
+.press blockquote { font-family: var(--display); font-size: clamp(24px, 2.7vw, 36px); line-height: 1.3; margin: 0; }
+.press cite { display: block; font-style: normal; margin-top: 12px; color: var(--grey); font-size: 16px; }
+.proof { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 16.5px; }
+.proof b { font-size: 19px; }
+.stars { color: var(--gold-dark); letter-spacing: 2px; }
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(22px, 3.6vw, 52px); padding-top: 26px; border-top: 2px solid var(--ink); }
+.quote { margin: 0; }
+.quote p { font-size: clamp(19px, 1.7vw, 22px); line-height: 1.4; font-weight: 500; }
+.quote cite { display: block; font-style: normal; font-size: 15px; color: var(--grey); margin-top: 10px; }
+@media (max-width: 860px) { .quotes { grid-template-columns: 1fr; } }
+
+/* hours. Each day carries its Thai colour of the day. */
+.hours { width: 100%; border-collapse: collapse; }
+.hours td { padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.hours tr:first-child td { border-top: 2px solid var(--ink); }
+.hours td:first-child { white-space: nowrap; padding-right: 14px; }
+.hours td:first-child i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c); margin-right: 10px; vertical-align: -1px; }
+.hours td:nth-child(2) { color: var(--grey); font-family: var(--display); font-size: 15.5px; }
+.hours td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.hours tr.is-today td { font-weight: 700; }
+.hours tr.is-today td:first-child::after { content: 'Today'; font-size: 12.5px; font-weight: 700; color: #fff; background: var(--ok); padding: 3px 7px; border-radius: 3px; margin-left: 10px; vertical-align: 2px; }
+.hours small { display: block; font-weight: 400; color: var(--grey); font-size: 14.5px; }
+@media (max-width: 560px) { .hours td:nth-child(2) { display: none; } }
+
+/* closing band */
+.band { background: var(--red); color: #fff; }
+.band .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; padding-top: clamp(44px, 6vw, 76px); padding-bottom: clamp(44px, 6vw, 76px); }
+.band p { margin-top: 10px; color: #e3def5; max-width: 32em; }
+.band .btn-line:hover { background: #fff; color: var(--red-dark); border-color: #fff; }
+
+/* ---------- inner pages ---------- */
+.phead { background: var(--wall); color: var(--ink); border-bottom: 1px solid var(--line); padding-top: clamp(36px, 5vw, 64px); padding-bottom: clamp(32px, 4.4vw, 56px); }
+.phead h1 small { font-size: .5em; color: var(--red); margin-left: 14px; white-space: nowrap; }
+.phead .lead { margin-top: 12px; color: var(--grey); }
+
+/* menu page */
+.mbar { position: sticky; top: var(--head); z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
+.mbar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-top: 10px; padding-bottom: 10px; }
+.mtabs { display: flex; gap: clamp(16px, 2.2vw, 28px); }
+.mtabs button { font-family: var(--display); font-size: 20px; line-height: 1; padding: 10px 0; color: var(--grey); border-bottom: 3px solid transparent; white-space: nowrap; }
+.mtabs button.on { color: var(--ink); border-bottom-color: var(--ochre); }
+.mtools input { min-height: 42px; width: 230px; padding: 0 12px; border: 1.5px solid #aaa4c4; border-radius: 6px; font: inherit; font-size: 16px; }
+.mtools input:focus { outline: 0; border-color: var(--ink); }
+.mwhen { padding: 26px 0 0; display: grid; grid-template-columns: 1fr auto; gap: 12px 40px; align-items: end; }
+.mwhen h2 small { font-size: .56em; color: var(--red); margin-left: 12px; }
+.mwhen p { color: var(--grey); max-width: 44em; }
+.mjump { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 16px; }
+.protein { margin-top: 22px; padding: 16px 18px; background: var(--wall); border-left: 8px solid var(--ochre); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.protein b { font-size: 16px; }
+.protein .cats button { background: #fff; font-size: 15.5px; }
+.protein .cats button small { font-weight: 500; color: var(--grey); margin-left: 4px; }
+.protein .cats button.on { background: var(--ink); }
+.protein .cats button.on small { color: #d7d3e6; }
+.msec { padding-top: clamp(30px, 4vw, 48px); }
+.msec h2 { display: flex; align-items: baseline; gap: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.msec h2 small { font-size: .78em; color: var(--red); }
+.mcols { columns: 2; column-gap: clamp(32px, 5vw, 72px); padding-top: 6px; }
+.mcols--3 { columns: 3; }
+.mcols .dish { padding: 12px 0; }
+.mnotes { margin-top: clamp(36px, 5vw, 56px); padding: 22px 24px; background: var(--wall); display: grid; gap: 8px; font-size: 16px; color: var(--grey); }
+.mnotes b { color: var(--ink); }
+@media (max-width: 900px) {
+  .mcols, .mcols--3 { columns: 1; }
+  .mwhen { grid-template-columns: 1fr; }
+  .mtools { width: 100%; } .mtools input { width: 100%; }
+  .mtabs { gap: 14px; overflow-x: auto; scrollbar-width: none; max-width: 100%; min-width: 0; flex: 1 1 100%; } .mtabs button { font-size: 16.5px; }
+}
+@media (max-width: 760px) { .mbar { position: static; } }
+
+/* request forms */
+.panel { background: var(--wall); padding: clamp(22px, 3vw, 40px); border-top: 8px solid var(--ochre); }
+.panel h2 { margin-bottom: 6px; }
+.panel > p { color: var(--grey); margin-bottom: 18px; }
+.steps { counter-reset: s; border-top: 2px solid var(--ink); }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 6px 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.steps li::before { content: counter(s); font-family: var(--display); font-size: 28px; line-height: 1; color: var(--red); grid-row: 1 / span 2; }
+.steps b { display: block; grid-column: 2; align-self: center; }
+.steps span { grid-column: 2; color: var(--grey); font-size: 16px; }
+
+.tel { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; white-space: nowrap; }
+.tel:hover { opacity: .75; }
+
+/* text links get a taller tap area on phones without changing the layout */
+@media (max-width: 760px) {
+  a.u, .tel, .jumpto, .foot ul a, .foot ul button, .foot__fine a, .mjump button { padding-top: 9px; padding-bottom: 9px; }
+  button.u { padding-top: 9px; padding-bottom: 9px; margin-top: -9px; margin-bottom: -9px; }
+  .foot ul { gap: 12px; }
+}
+
+@media (max-width: 560px) { .dish__th { display: block; margin-left: 0; white-space: normal; } .dish__name { min-width: 0; } }
+
+.scrim { position: fixed; inset: 0; background: rgba(10,11,11,.55); z-index: 125; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.scrim.on { opacity: 1; pointer-events: auto; }
+
+/* booking, purchase, inquiry and bag all open in this sheet */
+.sheet { position: fixed; z-index: 130; right: 0; top: 0; bottom: 0; width: min(540px, 100vw); background: #fff; transform: translateX(104%); transition: transform .35s var(--ease); display: flex; flex-direction: column; }
+.sheet.on { transform: none; }
+.sheet__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 24px 28px 18px; border-bottom: 1px solid var(--line); }
+.sheet__head p { margin: 0 0 6px; font-size: 14.5px; font-weight: 600; color: var(--red); }
+.sheet__head h2 { font-size: 40px; }
+.sheet__body { flex: 1; overflow: auto; padding: 22px 28px; }
+.sheet__foot { padding: 14px 28px calc(18px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.sheet__foot .small { color: var(--grey); }
+@media (max-width: 560px) { .sheet__head, .sheet__body, .sheet__foot { padding-left: 18px; padding-right: 18px; } .sheet__head h2 { font-size: 34px; } }
+
+.steps-bar { display: flex; gap: 6px; margin-bottom: 20px; }
+.steps-bar i { flex: 1; height: 4px; background: var(--wall-2); }
+.steps-bar i.on { background: var(--red); }
+.summary { background: var(--wall); padding: 18px 20px; margin-bottom: 22px; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; font-size: 15px; }
+.summary__name { grid-column: 1 / -1; font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1; margin-bottom: 4px; }
+.summary b { font-size: 17px; }
+.summary small { color: var(--grey); font-size: 14.5px; }
+.q { font-weight: 700; font-size: 17px; margin: 0 0 10px; }
+.pay { display: grid; gap: 8px; margin: 0 0 22px; }
+.pay label { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 13px 16px; border: 1.5px solid #aaa4c4; border-radius: 6px; cursor: pointer; }
+.pay label:has(input:checked) { border-color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink) inset; }
+.pay input { accent-color: var(--red); width: 18px; height: 18px; }
+.pay b { display: block; font-size: 16.5px; }
+.pay small { color: var(--grey); font-size: 14.5px; }
+.pay .amt { font-family: var(--display); font-weight: 700; font-size: 28px; }
+.conf { display: grid; gap: 20px; }
+.conf__big { font-family: var(--display); font-weight: 700; font-size: 56px; line-height: .95; }
+.conf__list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.conf__list li { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.conf__list li span:first-child { font-weight: 600; }
+.conf__tip { background: var(--wall); padding: 16px 18px; font-size: 15.5px; }
+.cart-line { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.cart-line small { color: var(--grey); }
+.qty { display: inline-flex; align-items: center; border: 1.5px solid #aaa4c4; border-radius: 6px; }
+.qty button { width: 36px; height: 36px; text-align: center; font-size: 18px; }
+.qty output { min-width: 22px; text-align: center; font-weight: 600; }
+.cart-total { display: flex; justify-content: space-between; padding: 18px 0 0; font-family: var(--display); font-weight: 700; font-size: 34px; }
+
+/* pitch notes: not part of the site, so it looks like a different object */
+.pitch { position: fixed; z-index: 135; right: 0; top: 0; bottom: 0; width: min(780px, 100vw); background: var(--ink); color: #fff; transform: translateX(104%); transition: transform .38s var(--ease); display: flex; flex-direction: column; font-size: 16px; }
+.pitch.on { transform: none; }
+.pitch__head { display: flex; justify-content: space-between; align-items: flex-start; padding: 24px 30px 0; }
+.pitch__head p { margin: 0 0 6px; font-size: 14.5px; color: #b5b0cc; }
+.pitch__head h2 { font-size: 44px; }
+.ptabs { display: flex; gap: 4px; padding: 20px 30px 0; border-bottom: 1px solid #3a335e; overflow-x: auto; scrollbar-width: none; flex: none; }
+.ptabs::-webkit-scrollbar { display: none; }
+.ptabs button { padding: 10px 12px; font-size: 15px; font-weight: 600; color: #b5b0cc; border-bottom: 3px solid transparent; white-space: nowrap; }
+.ptabs button.on { color: #fff; border-bottom-color: var(--red); }
+.ptabs .cnt { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 6px; border-radius: 6px; background: var(--red); color: #fff; font-size: 12px; line-height: 20px; text-align: center; }
+.pitch__body { flex: 1; overflow: auto; padding: 26px 30px 44px; line-height: 1.55; }
+.pitch__body > section { display: none; }
+.pitch__body > section.on { display: block; }
+.pitch__body h3 { font-size: 34px; margin: 34px 0 12px; }
+.pitch__body h3:first-child { margin-top: 0; }
+.pitch__body p, .pitch__body li { color: #d3cfe6; }
+.pitch__body b { color: #fff; font-weight: 600; }
+.pitch__body ul, .pitch__body ol { margin: 0 0 16px; padding-left: 20px; }
+.pitch__body li { margin-bottom: 8px; }
+.pitch__body a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.pitch__body code { font-size: .92em; background: #2c2550; padding: 1px 5px; border-radius: 3px; }
+.pitch__body figure { margin: 0; }
+.shot { border: 1px solid #3a335e; overflow: hidden; margin: 12px 0 6px; background: #000; }
+.shot img { width: 100%; }
+.shot--scroll { max-height: 360px; overflow: auto; }
+.pitch__body figcaption { font-size: 13.5px; color: #b5b0cc; margin-bottom: 18px; }
+.shots2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.finding { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 18px 0; border-top: 1px solid #3a335e; }
+.finding > span { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1; color: var(--red); }
+.finding > div > b { display: block; font-size: 17.5px; margin-bottom: 4px; }
+.finding p { margin: 0 0 8px; }
+.jumpto { display: inline-block; margin-top: 2px; font-size: 14.5px; font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.plan-wk { display: grid; grid-template-columns: 84px 1fr; gap: 14px; padding: 16px 0; border-top: 1px solid #3a335e; }
+.plan-wk > span { font-weight: 700; color: var(--red); }
+.plan-wk b { display: block; margin-bottom: 4px; }
+.plan-wk p { margin: 0; }
+.inbox-item { border: 1px solid #3a335e; padding: 14px 16px; margin-bottom: 10px; }
+.inbox-item .kind { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; color: #ff6b70; margin-bottom: 4px; }
+.inbox-item .kind span:last-child { color: #b5b0cc; font-weight: 400; }
+.inbox-item p { margin: 2px 0 0; font-size: 15px; }
+.inbox-empty { padding: 36px 0; color: #b5b0cc; }
+.pitch__foot { padding: 14px 30px 18px; border-top: 1px solid #3a335e; font-size: 13px; color: #b5b0cc; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; }
+@media (max-width: 560px) { .pitch__head, .ptabs, .pitch__body, .pitch__foot { padding-left: 18px; padding-right: 18px; } .shots2 { grid-template-columns: 1fr; } }
+
+/* ---------- two ways to book, inside the sheet ---------- */
+.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 22px; }
+.path { text-align: left; padding: 13px 16px; border: 1.5px solid #aaa4c4; border-radius: 6px; background: #fff; }
+.path b { display: block; font-size: 16.5px; }
+.path small { display: block; color: var(--grey); font-size: 14px; margin-top: 2px; }
+.path:hover { border-color: var(--ink); }
+.path.on { border-color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink) inset; }
+.wlbox { background: var(--wall); padding: 22px 22px 18px; }
+.wlbox h3 { font-size: 30px; margin-bottom: 10px; }
+.wlbox p { margin: 0 0 12px; }
+.foot-pane { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+@media (max-width: 560px) { .foot-pane .small { font-size: 13px; } }
+
+/* ---------- front desk portal: a staff tool, so no site header, offer bar or footer ---------- */
+body.admin .offerbar, body.admin .head, body.admin .foot, body.admin .bookbar { display: none; }
+.adm__bar { background: var(--ink); color: #fff; }
+.adm__bar .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.adm__bar .logo { font-size: 23px; }
+.adm__bar .logo span { color: #fff; }
+.adm__right { display: flex; align-items: center; gap: 20px; font-size: 15px; white-space: nowrap; }
+.adm__right .u:hover { color: #fff; opacity: .75; }
+.adm__gate { padding-top: clamp(64px, 10vw, 140px); padding-bottom: 40px; }
+.adm__gate .lead { margin-top: 22px; }
+.adm__in { padding-top: clamp(32px, 4.5vw, 56px); }
+.adm__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; }
+.adm__head span { color: var(--grey); font-size: 16px; }
+.adm__note { margin-top: 14px; font-size: 14.5px; color: var(--grey); max-width: 62em; }
+.adm__stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 30px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+.adm__stats div { padding: 18px 20px 18px 0; }
+.adm__stats div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.adm__stats b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(44px, 5vw, 68px); line-height: .9; }
+.adm__stats div:first-child b { color: var(--red); }
+.adm__stats span { display: block; margin-top: 8px; font-size: 14.5px; color: var(--grey); line-height: 1.35; }
+.adm__tabs { display: flex; gap: 28px; margin-top: 34px; border-bottom: 1px solid var(--line); }
+.adm__tabs button { padding: 0 0 12px; font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1; color: var(--grey); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.adm__tabs button.on { color: var(--ink); border-bottom-color: var(--red); }
+.adm__tabs small { font-family: var(--text); font-weight: 500; font-size: 14px; margin-left: 4px; }
+.adm__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 18px 0; }
+.adm__tools .cats small { font-weight: 400; margin-left: 4px; opacity: .7; }
+.adm__find { display: flex; gap: 8px; align-items: center; flex: 1; justify-content: flex-end; min-width: min(100%, 300px); }
+.adm__find input { flex: 1; max-width: 300px; min-height: 40px; padding: 0 16px; border: 1.5px solid #aaa4c4; border-radius: 6px; background: #fff; font-size: 15px; }
+.adm__find input:focus { outline: 0; border-color: var(--ink); }
+.adm__split { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: clamp(24px, 3vw, 48px); align-items: start; }
+.ptable { border-top: 2px solid var(--ink); }
+.prow { width: 100%; text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 136px; grid-template-areas: 'name last status' 'name when status'; gap: 2px 18px; align-items: center; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); border-left: 4px solid transparent; padding-left: 12px; }
+.prow:hover { background: var(--wall); }
+.prow.on { border-left-color: var(--red); background: var(--wall); }
+.prow__name { grid-area: name; font-weight: 600; font-size: 17px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.prow__last { grid-area: last; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prow__last b { font-weight: 600; }
+.prow__when { grid-area: when; font-size: 13.5px; color: var(--grey); }
+.prow__status { grid-area: status; justify-self: end; font-size: 13px; font-weight: 600; line-height: 1; padding: 6px 9px; white-space: nowrap; border: 1.5px solid var(--ink); }
+.st-new { background: var(--red); border-color: var(--red); color: #fff; }
+.st-wl { background: var(--ok); border-color: var(--ok); color: #fff; }
+.st-member { background: var(--ink); color: #fff; }
+.tag2 { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1; padding: 4px 6px; background: var(--wall-2); color: var(--grey); }
+.tag2--red { background: none; color: var(--red); box-shadow: 0 0 0 1.5px var(--red) inset; }
+.adm__detail { position: sticky; top: 20px; border-top: 2px solid var(--ink); padding-top: 20px; }
+.pd__tags { display: flex; gap: 6px; margin: 8px 0 0; min-height: 4px; }
+.pd__info { margin: 14px 0 22px; }
+.pd__info div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+.pd__info dt { font-weight: 600; }
+.pd__info dd { margin: 0; overflow-wrap: anywhere; }
+.pd__status { display: flex; flex-wrap: wrap; gap: 6px; }
+.pd__status button { min-height: 38px; padding: 0 14px; border-radius: 6px; border: 1.5px solid #aaa4c4; font-size: 14.5px; font-weight: 600; }
+.pd__status button:hover { border-color: var(--ink); }
+.pd__status button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pd__next { margin: 18px 0 20px; padding: 14px 16px; background: var(--wall); font-size: 15.5px; }
+.pd__next b { display: block; font-size: 13.5px; color: var(--red); margin-bottom: 3px; }
+.pd .field textarea { min-height: 84px; font-size: 15.5px; }
+.pd__log { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.pd__log li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+.pd__log span { display: block; font-size: 13.5px; color: var(--grey); }
+.pd__log p { margin: 4px 0 0; font-size: 14.5px; color: var(--grey); }
+.alog { border-top: 2px solid var(--ink); margin-top: 18px; }
+.alog__row { display: grid; grid-template-columns: 150px 150px minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+.alog__when { color: var(--grey); font-size: 14.5px; }
+.alog__kind { font-weight: 600; }
+.alog__kind.is-wl { color: var(--grey); }
+.alog__what small { display: block; color: var(--grey); font-size: 14.5px; margin-top: 2px; }
+@media (max-width: 1020px) {
+  .adm__split { grid-template-columns: 1fr; }
+  .adm__detail { display: none; }
+  .prow.on { border-left-color: transparent; background: none; }
+}
+@media (max-width: 760px) {
+  .adm__stats { grid-template-columns: 1fr 1fr; }
+  .adm__stats div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .adm__stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .adm__tools .cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); max-width: 100vw; }
+  .adm__tools .cats::-webkit-scrollbar { display: none; }
+  .adm__tools .cats button { white-space: nowrap; flex: none; }
+  .adm__find input { max-width: none; }
+  .prow { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'name status' 'last last' 'when when'; padding-left: 0; border-left: 0; }
+  .alog__row { grid-template-columns: 1fr auto; grid-template-areas: 'kind when' 'what what' 'open open'; gap: 4px 12px; }
+  .alog__when { grid-area: when; } .alog__kind { grid-area: kind; } .alog__what { grid-area: what; }
+  .adm__right { gap: 14px; font-size: 14px; }
+  .adm__bar .logo { font-size: 19px; }
+  body.admin .concept { bottom: 0; padding-bottom: calc(5px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* the sheet, pitch notes and staff portal share an engine with other concepts. These lines dress them for this one. */
+:root { --ease: cubic-bezier(.2, .7, .2, 1); }
+.round { width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid currentColor; border-radius: 6px; flex: none; }
+.round:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.pitch .round:hover { background: #fff; color: var(--ink); border-color: #fff; }
+.sheet__head h2, .pitch__head h2, .pitch__body h3, .wlbox h3 { font-family: var(--display); font-weight: 400; letter-spacing: 0; line-height: 1.2; }
+.sheet__head h2 { font-size: 27px; }
+.pitch__head h2 { font-size: 29px; }
+.pitch__body h3 { font-size: 22px; }
+@media (max-width: 560px) { .sheet__head h2 { font-size: 24px; } }
+.sheet__head p { color: var(--red); }
+.summary__name { font-size: 22px; line-height: 1.15; }
+.conf__big { font-size: 30px; line-height: 1.15; }
+.pitch { background: #17122e; }
+.pitch__body ul { list-style: disc; }
+.pitch__body p, .pitch__body li { color: #d3cfe6; }
+.finding > span, .plan-wk > span { color: var(--ochre); font-family: var(--display); font-weight: 400; }
+.finding > div > b { color: #fff; }
+.ptabs button.on { border-bottom-color: var(--ochre); }
+.ptabs .cnt { background: var(--ochre); color: var(--ink); }
+.jumpto { text-align: left; }
+.pitch__body code { background: #2c2550; }
+.pitch table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 15.5px; }
+.pitch th, .pitch td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid #3a335e; color: #d3cfe6; font-weight: 400; }
+.pitch th { color: #fff; font-weight: 700; }
+.pitch td:not(:first-child), .pitch th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* staff portal */
+body.admin .head, body.admin .foot, body.admin .bookbar, body.admin .plaid { display: none; }
+.adm__bar .logo img { height: 40px; }
+.adm__stats b { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 4.2vw, 52px); line-height: 1.1; }
+.adm__tabs button { font-family: var(--display); font-weight: 400; font-size: 20px; }
+.prow__name { font-family: var(--text); }
+.st-new { background: var(--red); border-color: var(--red); }
+.pd__next b { color: var(--red); }
+/* order panel */
+.rnote { background: var(--wall); padding: 16px 18px; margin-top: 8px; font-size: 16px; }
+.rnote b { display: block; margin-bottom: 2px; }
+.rstate { padding: 14px 16px; border-left: 8px solid var(--ok); background: #e8f3ec; font-size: 16.5px; font-weight: 600; }
+.rstate.is-break { border-left-color: var(--ochre); background: #fdf5dc; }
+.rstate.is-closed { border-left-color: var(--chili); background: #fbeceb; }
+.rstate small { display: block; font-weight: 400; margin-top: 2px; }
+.sheet__foot .btn { white-space: normal; text-align: center; }
+.sheet__foot { gap: 10px; }
+.field .err { display: block; margin-top: 5px; color: #b3261e; font-size: 14.5px; font-weight: 500; }
+.ok-box b { font-size: 18px; }
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></symbol>
+</svg>
+
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Hom Mali, home"><img src="img/logo.webp" alt="Hom Mali, farm to the table" width="720" height="329"></a>
+    <nav class="nav nav--left" aria-label="Pages">
+      <a href="#menu" data-nav="menu">Menu</a>
+      <a href="#catering" data-nav="catering">Catering</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#visit" data-nav="visit">Hours and location</a>
+    </nav>
+    <nav class="nav nav--right" aria-label="Order">
+      <a class="tel" href="tel:+13126643400">(312) 664-3400</a>
+      <button class="btn btn-gold" type="button" data-action="order">Order online</button>
+      <button class="menu-btn" type="button" data-action="menu-open" aria-label="Open menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<div class="menu" id="nav-menu" aria-hidden="true">
+  <div class="menu__top">
+    <a class="logo" href="#home" data-action="menu-close"><img src="img/logo.webp" alt="Hom Mali" width="720" height="329"></a>
+    <button class="menu-btn" style="display:inline-flex" type="button" data-action="menu-close" aria-label="Close menu"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <nav class="menu__links" aria-label="All pages">
+    <a href="#menu" data-action="menu-close">Menu <span lang="th">เมนู</span></a>
+    <a href="#visit" data-action="menu-close">Hours and location <span lang="th">เวลาทำการ</span></a>
+    <a href="#catering" data-action="menu-close">Catering <span lang="th">จัดเลี้ยง</span></a>
+    <a href="#about" data-action="menu-close">About <span lang="th">เรื่องของเรา</span></a>
+  </nav>
+  <div class="menu__foot">
+    <button class="btn btn-gold btn-wide" type="button" data-action="order">Order online</button>
+    <p>417 W North Ave, Old Town<br>Call <a class="tel" href="tel:+13126643400">(312) 664-3400</a></p>
+  </div>
+</div>
+
+<main id="main">
+
+<section class="page" data-page="home">
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="hero__word" lang="th" aria-hidden="true">หอมมะลิ</p>
+        <h1 class="h-l">Pad thai, khao soy and purple dumplings on North Avenue</h1>
+        <p class="lead">Hom mali is the Thai name for jasmine rice. We cook Thai food in Old Town for dine-in, carry-out, delivery and catering.</p>
+        <div class="btn-row">
+          <button class="btn btn-gold" type="button" data-action="order">Order online</button>
+          <a class="btn btn-line" href="#menu">See the menu</a>
+        </div>
+        <p class="status" id="status"><i></i><span></span></p>
+      </div>
+      <figure class="hero__photo">
+        <div class="hero__frame"><picture>
+            <source media="(max-width: 560px)" srcset="img/table-m.webp">
+            <img src="img/table.webp" alt="A Hom Mali table seen from above: purple chor muang dumplings on blue and white porcelain, pad thai with prawns, grilled chicken with sticky rice baskets, and drinks" width="960" height="606" fetchpriority="high">
+          </picture></div>
+        <figcaption>A Hom Mali table. The purple dumplings on the left are chor muang.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="tonight">
+    <div class="wrap">
+      <div><b id="tn-hours"></b><span id="tn-hours-sub"></span></div>
+      <div><b>Order online</b><span>Orders go through Toast, our ordering system. Or call <a class="tel" href="tel:+13126643400">(312) 664-3400</a>.</span></div>
+      <div><b>417 W North Ave</b><span>Old Town, a short walk from the Sedgwick Brown Line stop.</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 class="h-l">Where to start</h2>
+          <p class="lead grey">Pad thai, pad see-iew and pad kee mao are the three we feature on our ordering page. ABC7 came for the khao soy.</p>
+        </div>
+        <a class="u" href="#menu">See the full menu</a>
+      </div>
+      <div class="fav" id="fav"></div>
+    </div>
+  </div>
+
+  <div class="feature">
+    <div class="wrap">
+      <p class="feature__th" lang="th" aria-hidden="true">ช่อม่วง</p>
+      <div>
+        <h2 class="h-l">Chor muang, the purple dumplings</h2>
+        <p class="lead">A Thai royal family appetizer. The wrappers are dyed with butterfly pea flower and steamed, filled with ground chicken and finished with roasted garlic. They come with our house dark soy sauce.</p>
+        <div class="btn-row">
+          <button class="btn btn-gold" type="button" data-action="order">Order online</button>
+          <a class="btn btn-line" href="#menu">See all starters</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 class="h-l">Five flavors, balanced</h2>
+          <p class="lead grey">Rice is the staple of Thai cooking and of Hom Mali. The secret to our food is a balance of five flavors. Some dishes carry all five.</p>
+        </div>
+        <a class="u" href="#about">About Hom Mali</a>
+      </div>
+      <div class="flavors">
+        <div style="--c:#1f7a4a"><b lang="th">เปรี้ยว</b><span>Sour</span></div>
+        <div style="--c:#b98a0f"><b lang="th">หวาน</b><span>Sweet</span></div>
+        <div style="--c:#33247a"><b lang="th">เค็ม</b><span>Salty</span></div>
+        <div style="--c:#5d5873"><b lang="th">ขม</b><span>Bitter</span></div>
+        <div style="--c:#c8322b"><b lang="th">เผ็ด</b><span>Spicy</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec sec-wall">
+    <div class="wrap">
+      <div class="cols cols-top">
+        <div class="press">
+          <blockquote>“Tasty Thai noodle dishes from Hom Mali”</blockquote>
+          <cite>ABC7 Chicago, Hungry Hound, March 8, 2019. The segment covered our pad thai, made with house tamarind sauce, and our khao soy. <a class="u" href="https://abc7chicago.com/food/hungry-hound-tasty-thai-noodle-dishes-from-hom-mali/5176967/" target="_blank" rel="noopener">Read it on ABC7</a></cite>
+        </div>
+        <div>
+          <h2 class="h-l">What guests say</h2>
+          <p class="proof" style="margin-top:12px"><span><span class="stars" aria-hidden="true">★★★★</span> <b>4.3</b> on Google from 233 reviews</span></p>
+        </div>
+      </div>
+      <div class="quotes" id="quotes" style="margin-top:clamp(28px,4vw,48px)"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap">
+      <div class="cols cols-top">
+        <div>
+          <h2 class="h-l">Hours and location</h2>
+          <p class="lead" style="margin-top:14px">417 W North Ave in Old Town. The kitchen takes a break every afternoon from 3:00 to 4:30.</p>
+          <dl class="facts" style="margin-top:26px">
+            <div><dt>Phone</dt><dd><a class="tel" href="tel:+13126643400">(312) 664-3400</a></dd></div>
+            <div><dt>Train</dt><dd>Sedgwick, on the Brown Line</dd></div>
+            <div><dt>Service</dt><dd>Dine in, carry-out, delivery and catering</dd></div>
+          </dl>
+          <div class="btn-row" style="margin-top:26px">
+            <a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&query=Hom+Mali+Thai+417+W+North+Ave+Chicago+IL+60610" target="_blank" rel="noopener">Get directions</a>
+            <a class="u" href="#visit">More about visiting</a>
+          </div>
+        </div>
+        <table class="hours" id="hours-home"></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec sec-wall">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <h2 class="h-l">Feeding a group?</h2>
+          <p class="lead" style="margin-top:14px">We cater. Tell us the date and the headcount and we'll reply with a menu and a price.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn-red" href="#catering">Ask about catering</a><a class="btn btn-line" href="tel:+13126643400">Call (312) 664-3400</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div>
+        <h2 class="h-xl">Hungry?</h2>
+        <p id="band-status"></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-gold" type="button" data-action="order">Order online</button>
+        <a class="btn btn-line" href="#menu">See the menu</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="page" data-page="menu">
+  <div class="phead"><div class="wrap">
+    <h1 class="h-xl">Menu <small lang="th">เมนู</small></h1>
+    <p class="lead">Every dish and what it costs to order online. Pick how you'd like it and the prices follow.</p>
+  </div></div>
+  <div class="mbar"><div class="wrap">
+    <div class="mtabs" role="tablist" id="mtabs">
+      <button type="button" role="tab" data-menu="main">Food</button>
+      <button type="button" role="tab" data-menu="combos">Combos</button>
+      <button type="button" role="tab" data-menu="lunch">Lunch</button>
+      <button type="button" role="tab" data-menu="drinks">Drinks</button>
+    </div>
+    <div class="mtools">
+      <input type="search" id="m-q" placeholder="Search the menu" aria-label="Search the menu">
+    </div>
+  </div></div>
+  <div class="wrap">
+    <div class="mwhen"><div><h2 class="h-l" id="m-title"></h2><p id="m-when" style="margin-top:8px"></p></div><nav class="mjump" id="m-jump" aria-label="Menu sections"></nav></div>
+    <div class="protein" id="m-protein">
+      <b>Show prices with</b>
+      <div class="cats" id="m-pro" aria-label="Choice of protein">
+        <button type="button" data-pro="0" aria-pressed="true">Tofu or vegetables</button>
+        <button type="button" data-pro="1" aria-pressed="false">Chicken, beef or pork <small>+$1</small></button>
+        <button type="button" data-pro="2" aria-pressed="false">Shrimp <small>+$2</small></button>
+        <button type="button" data-pro="3" aria-pressed="false">Seafood or pork belly <small>+$3</small></button>
+      </div>
+    </div>
+    <div id="m-body"></div>
+    <div class="mnotes" id="m-notes"></div>
+    <div class="btn-row" style="margin-top:28px"><button class="btn btn-gold" type="button" data-action="order">Order online</button><a class="btn btn-line" href="tel:+13126643400"><svg class="ic"><use href="#i-tel"/></svg>Call (312) 664-3400</a></div>
+  </div>
+  <div class="end"></div>
+</section>
+
+<!-- CATERING -->
+<section class="page" data-page="catering">
+  <div class="phead"><div class="wrap">
+    <h1 class="h-xl">Catering and groups <small lang="th">จัดเลี้ยง</small></h1>
+    <p class="lead">Food for an office, a party or a family table. Or a group dinner here at the restaurant.</p>
+  </div></div>
+  <div class="sec">
+    <div class="wrap">
+      <div class="cols cols-top">
+        <div>
+          <h2 class="h-l">How it works</h2>
+          <ol class="steps" style="margin-top:22px">
+            <li><b>Tell us what you need</b><span>The date, how many people, and what you have in mind. A budget helps too.</span></li>
+            <li><b>We reply with a menu and a price</b><span>Nothing is ordered until you say yes.</span></li>
+            <li><b>Pick it up, or come in</b><span>We'll confirm the time and the details with you.</span></li>
+          </ol>
+          <dl class="facts" style="margin-top:28px">
+            <div><dt>Prefer to talk?</dt><dd>Call <a class="tel" href="tel:+13126643400">(312) 664-3400</a></dd></div>
+            <div><dt>Ordering for a few?</dt><dd>The regular menu is quicker. <button class="u" type="button" data-action="order">Order online</button></dd></div>
+          </dl>
+        </div>
+        <form class="panel" id="cat-form" novalidate>
+          <h2 class="h-m">Ask about catering or a group</h2>
+          <p>We reply by email or phone.</p>
+          <div class="form-grid">
+            <label class="field"><span>Your name</span><input name="name" required autocomplete="name"></label>
+            <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+            <label class="field"><span>Phone (optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+            <label class="field"><span>How many people</span><input name="guests" type="number" min="1" inputmode="numeric" required></label>
+            <label class="field"><span>Date</span><input name="date" type="date" required></label>
+            <label class="field"><span>What is it for</span><select name="type"><option>Catering, for pickup</option><option>Catering, delivered</option><option>A group dinner at the restaurant</option><option>Not sure yet</option></select></label>
+            <label class="field span2"><span>What do you have in mind? (optional)</span><textarea name="notes" placeholder="For example: pad thai and green curry for 20, half of them vegetarian"></textarea></label>
+          </div>
+          <button class="btn btn-red btn-wide" type="submit" style="margin-top:18px">Send request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" data-page="about">
+  <div class="phead"><div class="wrap">
+    <h1 class="h-xl">About Hom Mali <small lang="th">เรื่องของเรา</small></h1>
+    <p class="lead">A Thai kitchen on North Avenue, named for jasmine rice.</p>
+  </div></div>
+  <div class="sec">
+    <div class="wrap">
+      <div class="cols cols-top">
+        <div>
+          <h2 class="h-l">The name <small class="th" lang="th" style="font-size:.7em;color:var(--red);margin-left:10px">หอมมะลิ</small></h2>
+          <p class="lead" style="margin-top:14px">Hom mali is what Thailand calls its jasmine rice. Rice is the staple of Thai cooking, and it is the staple of this kitchen too.</p>
+          <h2 class="h-l" style="margin-top:44px">From farm to table</h2>
+          <p style="margin-top:14px;max-width:36em">We love sourcing fresh food from farms, and we take pride in the quality of our Thai cooking. The secret to our food is a balance of five flavors: sour, sweet, salty, bitter and spicy. Some of our dishes are a careful blend of all five.</p>
+          <div class="btn-row" style="margin-top:26px"><a class="btn btn-red" href="#menu">See the menu</a><button class="u" type="button" data-action="order">Order online</button></div>
+        </div>
+        <div>
+          <figure class="hero__photo"><div class="hero__frame"><img src="img/table.webp" alt="A Hom Mali table seen from above, with purple dumplings, pad thai and grilled chicken" width="960" height="606" loading="lazy" style="border-color:var(--wall)"></div></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec sec-wall">
+    <div class="wrap">
+      <div class="cols cols-top">
+        <div class="press">
+          <blockquote>“Tasty Thai noodle dishes from Hom Mali”</blockquote>
+          <cite>ABC7 Chicago, Hungry Hound, March 8, 2019. <a class="u" href="https://abc7chicago.com/food/hungry-hound-tasty-thai-noodle-dishes-from-hom-mali/5176967/" target="_blank" rel="noopener">Read it on ABC7</a></cite>
+        </div>
+        <div>
+          <h2 class="h-l">What ABC7 came for</h2>
+          <dl class="facts" style="margin-top:22px">
+            <div><dt>Pad thai <span class="th" lang="th" style="color:var(--red);margin-left:6px">ผัดไทย</span></dt><dd>Made with our house tamarind sauce and fish sauce, and served with crushed peanuts and lime so you finish it at the table</dd></div>
+            <div><dt>Khao soy <span class="th" lang="th" style="color:var(--red);margin-left:6px">ข้าวซอย</span></dt><dd>Egg noodles in yellow curry and coconut, with crispy egg noodles on top</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="page" data-page="visit">
+  <div class="phead"><div class="wrap">
+    <h1 class="h-xl">Hours and location <small lang="th">เวลาทำการ</small></h1>
+    <p class="lead">417 W North Ave, Chicago, IL 60610. In Old Town.</p>
+  </div></div>
+  <div class="sec">
+    <div class="wrap">
+      <div class="cols cols-top">
+        <div>
+          <h2 class="h-l">Hours</h2>
+          <p class="status" id="status-visit" style="margin:14px 0 18px"><i></i><span></span></p>
+          <table class="hours" id="hours"></table>
+          <p class="note" style="margin-top:14px">The kitchen takes a break from 3:00 to 4:30 every afternoon. The dot beside each day is its color in the Thai calendar.</p>
+        </div>
+        <div>
+          <h2 class="h-l">Getting here</h2>
+          <dl class="facts" style="margin-top:22px">
+            <div><dt>Address</dt><dd>417 W North Ave, Chicago, IL 60610</dd></div>
+            <div><dt>Train</dt><dd>Sedgwick, on the Brown Line</dd></div>
+            <div><dt>Parking</dt><dd>Street parking</dd></div>
+            <div><dt>Phone</dt><dd><a class="tel" href="tel:+13126643400">(312) 664-3400</a></dd></div>
+          </dl>
+          <div class="btn-row" style="margin-top:24px">
+            <a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&query=Hom+Mali+Thai+417+W+North+Ave+Chicago+IL+60610" target="_blank" rel="noopener">Get directions</a>
+            <button class="btn btn-gold" type="button" data-action="order">Order online</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec sec-wall" id="sec-message" style="scroll-margin-top:0">
+    <div class="wrap">
+      <div class="cols cols-top">
+        <div>
+          <h2 class="h-l">Send us a message</h2>
+          <p class="lead grey" style="margin-top:12px">For an order, use Toast or call. For anything else, write.</p>
+        </div>
+        <form class="panel" id="contact-form" novalidate style="background:#fff">
+          <div class="form-grid">
+            <label class="field"><span>Your name</span><input name="name" required autocomplete="name"></label>
+            <label class="field"><span>Email or phone</span><input name="contact" required></label>
+            <label class="field span2"><span>What is it about</span><select name="about"><option>A question</option><option>Catering or a group</option><option>An order I placed</option><option>The website</option></select></label>
+            <label class="field span2"><span>Message</span><textarea name="msg" required></textarea></label>
+          </div>
+          <button class="btn btn-red btn-wide" type="submit" style="margin-top:18px">Send message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAFF PORTAL. Not in the menu. On the real site it sits at /admin behind a login. -->
+<section class="page adm" data-page="admin">
+  <div class="adm__bar">
+    <div class="wrap">
+      <a class="logo" href="#home"><img src="img/logo.webp" alt="Hom Mali" width="720" height="329"></a>
+      <div class="adm__right"><a class="u" href="#home">Back to site</a><button class="u" type="button" id="adm-out" data-action="adm" data-do="out" hidden>Sign out</button></div>
+    </div>
+  </div>
+  <div id="adm-root"></div>
+  <div class="end"></div>
+</section>
+
+</main>
+
+<div class="plaid" aria-hidden="true"></div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <a class="logo" href="#home"><img src="img/logo.webp" alt="Hom Mali, farm to the table" width="720" height="329" loading="lazy"></a>
+        <address>417 W North Ave<br>Chicago, IL 60610<br><a class="tel" href="tel:+13126643400">(312) 664-3400</a></address>
+      </div>
+      <div>
+        <h3>Eat</h3>
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><button type="button" data-action="order">Order online</button></li>
+          <li><a href="#catering">Catering and groups</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <ul>
+          <li><a href="#visit">Hours and location</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Hom+Mali+Thai+417+W+North+Ave+Chicago+IL+60610" target="_blank" rel="noopener">Get directions</a></li>
+          <li><a href="#message">Send a message</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>More</h3>
+        <ul>
+          <li><a href="#about">About Hom Mali</a></li>
+          <li><a href="https://www.yelp.com/biz/hom-mali-chicago-2" target="_blank" rel="noopener">Yelp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__fine">
+      <span>Dine in, carry-out, delivery and catering.</span>
+      <span><a href="#admin">Staff</a> &nbsp; Concept by Jason Kemp</span>
+    </div>
+  </div>
+</footer>
+
+<div class="bookbar">
+  <button class="btn btn-gold" type="button" data-action="order">Order online</button>
+  <a class="btn btn-line" href="tel:+13126643400"><svg class="ic"><use href="#i-tel"/></svg>Call</a>
+</div>
+
+<div class="concept" role="region" aria-label="Concept notice">
+  <span>Concept site, not live</span>
+  <button type="button" data-action="pitch-open">Pitch notes</button>
+</div>
+
+<div class="scrim" id="scrim" data-action="overlay-close"></div>
+
+<!-- order / staff sheet -->
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+  <div class="sheet__head">
+    <div><p id="sheet-label">Order</p><h2 id="sheet-title"></h2></div>
+    <button class="round" type="button" data-action="overlay-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="sheet__body" id="sheet-body"></div>
+  <div class="sheet__foot" id="sheet-foot"></div>
+</aside>
+
+<!-- pitch notes -->
+<aside class="pitch" id="pitch" role="dialog" aria-modal="true" aria-labelledby="pitch-title" aria-hidden="true">
+  <div class="pitch__head">
+    <div><p>For Hom Mali Thai</p><h2 id="pitch-title">Pitch notes</h2></div>
+    <button class="round" type="button" data-action="overlay-close" aria-label="Close pitch notes"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="ptabs" role="tablist">
+    <button class="on" data-ptab="today">Your site today</button>
+    <button data-ptab="changed">What changed</button>
+    <button data-ptab="model">Modeled on</button>
+    <button data-ptab="plan">The plan</button>
+    <button data-ptab="questions">Questions</button>
+    <button data-ptab="inbox">Staff portal <span class="cnt" id="inbox-cnt" hidden>0</span></button>
+  </div>
+  <div class="pitch__body">
+
+    <section class="on" data-ptab="today">
+      <h3>What the current site is costing you</h3>
+      <p>Everything here was checked on November 17, 2026, signed out, on a laptop and at phone width, against hommalichicago.com and your Toast ordering page. Each item is something you can check yourself in a minute.</p>
+
+      <div class="finding"><span>1</span><div><b>The prices on your website are not the prices on Toast.</b><p>52 dishes are on both your website and the ONLINE ORDERING list on your Toast page. 47 of them show a different price. 43 cost more on Toast, most by 50 cents or a dollar.</p>
+        <table><tr><th>Dish</th><th>Website</th><th>Toast, online ordering</th></tr>
+          <tr><td>Classic Pad Thai</td><td>$12.50</td><td>$13.50</td></tr>
+          <tr><td>Thai Fried Rice</td><td>$12.50</td><td>$13.50</td></tr>
+          <tr><td>Crab Rangoon</td><td>$8.00</td><td>$8.50</td></tr>
+          <tr><td>Pad Thai combo</td><td>$16.00</td><td>$17.50</td></tr>
+          <tr><td>Massaman combo</td><td>$17.00</td><td>$20.50</td></tr></table>
+        <p>Your Toast page also lists most dishes twice, once under FOOD and once under ONLINE ORDERING, at two prices. Pad thai is $12.50 in the first list and $13.50 in the second. I read it while you were closed, so I could not see which one a customer is charged.</p></div></div>
+
+      <div class="finding"><span>2</span><div><b>The menu on the site is out of date in both directions.</b><p><b>On Toast, not on the website:</b> Chive Stick, Pik Kai Tod, Wing Zabb, Sugarcane Shrimp, Fried Squid Tentacles, Rice Crackers with Creamy Coconut Dip, Grilled Pork Steak Salad, Koon Cheng Fried Rice, and every drink, including Thai iced tea and fresh young coconut.</p><p><b>On the website, not on Toast:</b> Kung Hom Pa, Por-Pier-Sod, Tod Mun Pla, Shrimp Tempura, Mee Ka Ti, Green Curry Avocado and Panang Salmon.</p></div></div>
+
+      <div class="finding"><span>3</span><div><b>A 67-dish Japanese menu is on the page, switched off.</b><p>The bento, rolls, nigiri and sashimi are all still in the page's code but hidden, on a laptop and on a phone. Your Toast page lists no sushi either. Google still files you as a sushi restaurant, and the Yelp link on your own site has "thai-and-sushi" in its address.</p><p>If you stopped serving sushi, the listings need to catch up. If you didn't, the website is hiding it.</p></div></div>
+
+      <div class="shots2">
+        <figure><div class="shot"><img src="img/today-hours.webp" alt="The hours block on the current site, showing Sunday 12:00 am to 9:00 pm" loading="lazy"></div><figcaption>The hours on your site today.</figcaption></figure>
+        <figure><div class="shot"><img src="img/today-home.webp" alt="The current home page on a laptop: the logo over a photograph of tomatoes and carrots" loading="lazy"></div><figcaption>The first screen today. The photograph is a stock image.</figcaption></figure>
+      </div>
+
+      <div class="finding"><span>4</span><div><b>The site says you open at midnight on Sundays.</b><p>The hours read "Sunday 12:00 am - 9:00 pm". The site also says the afternoon break runs 3:00 to 4:30. Your Google listing shows you reopening at 4:00.</p></div></div>
+
+      <div class="finding"><span>5</span><div><b>None of the photographs are of your food.</b><p>The site shows five photographs. Four come from Unsplash, a free stock library, and the fifth looks to be from the site builder's own library. The file addresses say so. Your Toast page has a real photograph of your own table, with the chor muang and the pad thai on it. The website never shows it.</p></div></div>
+
+      <div class="finding"><span>6</span><div><b>The Order button is white text on yellow.</b><p>"MENU" and "NORTH AVE ONLINE ORDERING" are white on your gold, a contrast of 1.7 to 1. The accessibility guideline asks for at least 4.5 to 1, or 3 to 1 for large text. They are the two most important buttons on the page.</p></div></div>
+
+      <div class="finding"><span>7</span><div><b>The Instagram and Yelp icons go nowhere useful.</b><p>Both Instagram icons link to instagram.com's front page, not to an account. The Yelp icon in the footer links to "yelp.com/biz/" with no business after it.</p></div></div>
+
+      <div class="finding"><span>8</span><div><b>The page tells Google you are in the Gold Coast.</b><p>The title is "Hommali Best Thai Restaurant in Gold Coast" and the description repeats it. Your Toast page calls the restaurant Hom Mali Old Town. The same description promises catering, and the word "catering" does not appear anywhere on the page.</p></div></div>
+
+      <div class="finding"><span>9</span><div><b>The whole menu is one scroll.</b><p>On a laptop the page is about 12,600 pixels tall, with 91 dishes and no search. A line of about 20 words listing the protein prices is printed under 40 of them.</p></div></div>
+
+      <div class="finding"><span>10</span><div><b>Spelling a guest will notice.</b><p>"Deep fired Chicken Dumping served with our spical sweet black soy sauce", "protien", "Tod Kra Tiem (Gralic)", "stream broocli" and "peanut sauceover".</p></div></div>
+
+      <div class="finding"><span>11</span><div><b>Google is given nothing structured to read.</b><p>The page has no main heading and no structured data for your hours, address or menu, which is what feeds the panel beside a search result. The keywords tag is broken and begins "hai Food in near me: Thai restaurnt in Chicago".</p></div></div>
+
+      <h3>What already works</h3>
+      <ul class="plist">
+        <li>The menu is real text with prices, not a PDF or a photo of a menu.</li>
+        <li>Toast is set up, and the link to it is on the first screen.</li>
+        <li>Google is allowed to list the site.</li>
+        <li>On a phone the menu folds into sections and the phone icon dials you.</li>
+        <li>The Yelp reviews on the page are live. The newest is from October 2026.</li>
+      </ul>
+    </section>
+
+    <section data-ptab="changed">
+      <h3>What this concept does differently</h3>
+      <div class="finding"><span>1</span><div><b>One menu, at the prices people pay.</b><p>The dishes and prices here are the ones on your Toast ONLINE ORDERING list, so nobody reads one number and is charged another. The descriptions are yours, from the website, with the spelling fixed.</p><a class="jumpto" href="#menu" data-action="pitch-jump">Show me</a></div></div>
+      <div class="finding"><span>2</span><div><b>Pick a protein once and every price follows.</b><p>Tofu, chicken, shrimp or seafood: one tap, and the noodles, fried rice, curries and entrees all show the price with that choice. It replaces the line printed under 40 dishes.</p><a class="jumpto" href="#menu" data-action="pitch-jump">Show me</a></div></div>
+      <div class="finding"><span>3</span><div><b>The first screen says whether the kitchen is open.</b><p>"Open now until 3:00 pm, then a break until 4:30 pm", "On the afternoon break. Back at 4:30 pm", or "Closed now. Opens tomorrow at 11:00 am", worked out on Chicago time. The break is the thing people get wrong.</p><a class="jumpto" href="#home" data-action="pitch-jump">Show me</a></div></div>
+      <div class="finding"><span>4</span><div><b>Order online is on every screen, and it is readable.</b><p>Dark text on your gold. It says whether you're open before it sends anyone to Toast, and it counts how many people click through.</p><button class="jumpto" type="button" data-action="order">Show me</button></div></div>
+      <div class="finding"><span>5</span><div><b>Your own table, your own logo.</b><p>The photograph is the one from your Toast page. The stock vegetables are gone. Your logo sits on a dark ground, where the gold can be seen.</p></div></div>
+      <div class="finding"><span>6</span><div><b>The menu can be searched, and it has drinks.</b><p>Type "basil" or "shrimp" and the list narrows. Combo sets, lunch specials and drinks each have a tab. Thai names sit beside the English ones.</p><a class="jumpto" href="#menu" data-action="pitch-jump">Show me</a></div></div>
+      <div class="finding"><span>7</span><div><b>Catering has a page and a form.</b><p>Your Google description promises catering. Now there is somewhere to ask for it, with the date and the headcount up front.</p><a class="jumpto" href="#catering" data-action="pitch-jump">Show me</a></div></div>
+      <div class="finding"><span>8</span><div><b>Every request lands in one staff page.</b><p>Catering requests and messages, one row per person, with a status, notes and a next step, beside a count of click-throughs to Toast.</p><a class="jumpto" href="#admin" data-action="pitch-jump">Open the staff portal</a></div></div>
+      <h3>What it leaves alone</h3>
+      <ul class="plist">
+        <li>Toast stays your ordering system. The site has no cart of its own and takes no payment.</li>
+        <li>Your phone number stays the other way to order.</li>
+        <li>Your dishes, your descriptions and your logo.</li>
+      </ul>
+    </section>
+
+    <section data-ptab="model">
+      <h3>What well-run Thai restaurant sites do</h3>
+      <p>I looked at Thai Diner and Fish Cheeks in New York, Kin Khao in San Francisco, Farmhouse Kitchen Thai in California, Night + Market in Los Angeles and Lotus of Siam in Las Vegas. These are the decisions they share.</p>
+      <div class="finding"><span>1</span><div><b>Ordering is in the top bar.</b><p>Fish Cheeks has "Order take out/delivery" as the button in the top right corner. Farmhouse Kitchen Thai has "Order online" there. Night + Market's first menu item is "Order online", and Lotus of Siam has "Order Now" in its top bar.</p><p><b>Here:</b> Order online in the header on every page, and at the bottom of the screen on a phone.</p></div></div>
+      <div class="finding"><span>2</span><div><b>Hours and address are on the first screen.</b><p>Kin Khao's first screen is its lunch hours, dinner hours, location and phone. Thai Diner prints its address and its hours for every day. Lotus of Siam shows its address and whether it is open.</p><p><b>Here:</b> open, on a break or closed in the first screen, and today's hours under it.</p></div></div>
+      <div class="finding"><span>3</span><div><b>Their own food, on their own plates, shot from above.</b><p>Kin Khao and Night + Market lead with a table of their dishes seen from overhead. Farmhouse Kitchen Thai leads with a whole fried fish on a set table.</p><p><b>Here:</b> the same kind of photograph. You already had it, on Toast.</p></div></div>
+      <div class="finding"><span>4</span><div><b>Color and pattern, not grey.</b><p>Thai Diner is orange, with lace frames around every photograph. Night + Market is acid yellow and pink. Lotus of Siam is one deep green. None of them is a dark grey template.</p><p><b>Here:</b> butterfly pea purple, your gold, and a Thai checked cloth.</p></div></div>
+      <div class="finding"><span>5</span><div><b>Catering is in the main menu.</b><p>Night + Market, Farmhouse Kitchen Thai and Lotus of Siam all link catering from the top of the page.</p><p><b>Here:</b> Catering is the second link.</p></div></div>
+      <h3>Why it looks like this</h3>
+      <ul class="plist">
+        <li><b>The colors are yours.</b> The gold is sampled from your logo. The purple is the butterfly pea of your chor muang, the dumplings in the front of your own photograph.</li>
+        <li><b>The check is pha khao ma.</b> The band under the menu bar is the checked cotton cloth found in every Thai household, in your purple with a gold thread.</li>
+        <li><b>Thai and English in the same hand.</b> The headings are in Chonburi and the text in Sarabun, two typefaces drawn for Thai and Latin letters together. The big word on the first screen is your name, หอมมะลิ.</li>
+        <li><b>The days have their colors.</b> In the hours table each day carries its color from the Thai calendar: yellow for Monday, pink for Tuesday, and so on.</li>
+        <li><b>Five flavors.</b> That section comes from your own About text, which names sour, sweet, salty, bitter and spicy.</li>
+        <li><b>Your logo is unchanged.</b></li>
+      </ul>
+    </section>
+
+    <section data-ptab="plan">
+      <h3>From concept to live</h3>
+      <div class="plan-wk"><span>Week 1</span><div><b>Settle the menu and the facts</b><p>You confirm which price list is right, which dishes are current, whether sushi is gone, the lunch special hours, and the afternoon break. I collect your logo file and the original of the table photograph.</p></div></div>
+      <div class="plan-wk"><span>Week 2</span><div><b>Build it for real</b><p>The pages you see here. Catering requests and messages are saved to the site's own database, emailed to you, and listed in the staff page behind a login. Order online links to your Toast page.</p></div></div>
+      <div class="plan-wk"><span>Week 3</span><div><b>Switch over</b><p>The new site goes live on hommalichicago.com. The title and description say Old Town, the hours and menu are marked up for Google, and your Google, Yelp and Toast listings are checked against the site so they all say the same thing.</p></div></div>
+      <div class="plan-wk"><span>After</span><div><b>Keep it current</b><p>When a price or a dish changes on Toast, it changes on the site within a day of you telling me.</p></div></div>
+      <h3>What I need from you</h3>
+      <ul class="plist">
+        <li>A read through the menu on this concept for anything that is wrong or gone</li>
+        <li>Access to the domain, or an introduction to whoever manages it today</li>
+        <li>The email address that should receive catering requests</li>
+        <li>Your Instagram account, if you have one, so the icon can point at it</li>
+        <li>An hour for photographs of six or eight dishes, if you want more than one picture</li>
+      </ul>
+    </section>
+
+    <section data-ptab="questions">
+      <h3>What I assumed, and what to check</h3>
+      <ul class="plist">
+        <li><b>Prices are from the ONLINE ORDERING list on your Toast page, read November 17, 2026.</b> Lard Na is only in the FOOD list, so it shows that price. If the FOOD list is the right one for the website, it is a one-line change.</li>
+        <li><b>Protein add-ons are from your website.</b> Tofu or vegetables at no charge, chicken, beef or pork $1, shrimp $2, seafood or pork belly $3. I could not see the add-on prices inside Toast.</li>
+        <li><b>The menu follows Toast.</b> The seven dishes that are only on your website are left off. The two bowls that were out of stock on Toast, Beef Bowl and Chicken Karage Bowl, are left off too.</li>
+        <li><b>Sushi is left out,</b> because your site hides it and Toast does not list it. If you still serve it, it goes back in as a tab.</li>
+        <li><b>Lunch specials are from your website,</b> at $9.99. They are not on your Toast page and your site gives no days or hours for them, so the concept says to ask.</li>
+        <li><b>Hours are from your website,</b> with Sunday read as noon. The break is shown as 3:00 to 4:30, as your site says. Google says you reopen at 4:00.</li>
+        <li><b>The Thai script is mine.</b> I added the Thai names of the dishes, the section headings, the days and the five flavors. Please read every one. A wrong word in Thai on a Thai restaurant's site is worse than none.</li>
+        <li><b>"Where to start"</b> lists the three dishes Toast shows as featured, the khao soy from the ABC7 segment, the rice soup that carries your name, and tom yum. Swap in your real best sellers.</li>
+        <li><b>The photograph</b> is the banner from your Toast page. It is 960 pixels wide, so it is a little soft on a large screen, and it shows a sushi boat. A new photograph of the same kind would fix both.</li>
+        <li><b>Dine in, carry-out, delivery and catering</b> is from your site's own description. I don't know your catering minimums, notice or prices, so the catering page promises only a reply.</li>
+        <li><b>Group dinners.</b> Your OpenTable listing says you arrange private events at the restaurant, so the catering form offers a group dinner as one of its choices. Take it out if you don't.</li>
+        <li><b>Delivery.</b> The concept sends all online orders to Toast. If you want Uber Eats or Grubhub linked as well, say so.</li>
+        <li><b>Street parking and the Sedgwick Brown Line stop</b> are from your OpenTable listing and the map. That listing also says BYO wine. I left that off until you confirm it.</li>
+        <li><b>The rating</b> is from Google on November 17, 2026: 4.3 from 233 reviews. The three quotes are short excerpts from Google reviews.</li>
+        <li><b>ABC7.</b> The Hungry Hound segment is from March 8, 2019. The details about the tamarind sauce and the khao soy are from that article.</li>
+        <li><b>The Toast button is a real link.</b> It opens your live Toast page in a new tab, and an order placed there is a real order.</li>
+        <li><b>The staff portal is a demo.</b> It keeps its data in the browser it is opened in and starts with five people tagged Sample. The real one uses a shared database and a staff login.</li>
+        <li><b>Nothing else here is live.</b> The forms don't send anything and nothing is charged.</li>
+      </ul>
+    </section>
+
+    <section data-ptab="inbox">
+      <h3>The staff portal</h3>
+      <p>Every request made on this site lands in one staff page, one row per person, with a status, notes and a next step. On the real site it is at /admin behind a staff login. Here it is one click, from this button or from the Staff link in the footer.</p>
+      <p><a class="jumpto" href="#admin" data-action="pitch-jump">Open the staff portal</a></p>
+      <h3>What you have submitted in this browser</h3>
+      <div id="inbox"></div>
+    </section>
+  </div>
+  <div class="pitch__foot">
+    <span>Prepared by Jason Kemp, November 2026</span>
+    <span>Sources: hommalichicago.com, your Toast ordering page, your Google and OpenTable listings, ABC7 Chicago, and the home pages of Thai Diner, Fish Cheeks, Kin Khao, Farmhouse Kitchen Thai, Night + Market and Lotus of Siam</span>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+/* Generated by tools/menu.py. Dishes and prices are from the restaurant's Toast page; descriptions are from its website. Read 2026-11-17. */
+const MENU = {"main":[{"en":"Starters","th":"ของว่าง","items":[{"n":"Chor Muang","p":10.5,"g":"Purple dumplings","th":"ช่อม่วง","d":"A Thai royal family appetizer: butterfly pea flower-dyed steamed purple dumplings filled with ground chicken and garnished with roasted garlic. Served with our house dark soy sauce."},{"n":"Veggie Egg Rolls","p":7.5,"th":"ปอเปี๊ยะทอด","d":"Fried egg rolls filled with stir-fried cabbage, bean thread noodles, carrots, and snow peas served with sweet and sour sauce."},{"n":"Baby Egg Rolls","p":7.5,"d":"Marinated ground chicken and shrimp wrapped in spring roll skins, served with sweet and sour sauce."},{"n":"Fried Tofu","p":7.5,"th":"เต้าหู้ทอด","d":"Deep-fried fresh tofu served with sweet and sour sauce and crushed peanuts."},{"n":"Crab Rangoon","p":8.5,"d":"Fried wonton stuffed with imitation crab, celery, water chestnut and cream cheese served with sweet and sour sauce."},{"n":"Chicken Potstickers","p":7.5,"d":"Deep-fried chicken dumplings served with our special sweet black soy sauce."},{"n":"Fried Wonton","p":8.5,"th":"เกี๊ยวทอด","d":"Deep-fried wontons filled with seasoned ground chicken served with sweet and sour sauce."},{"n":"Shrimp Shumai","p":8.5,"th":"ขนมจีบกุ้ง","d":"Steamed shrimp dumplings."},{"n":"Chive Stick","p":7.5,"th":"กุยช่ายทอด"},{"n":"Moo Ping","p":9.5,"g":"Grilled pork with sticky rice","th":"หมูปิ้ง","d":"Grilled marinated pork skewers served with spicy tamarind sauce."},{"n":"Kai Satay","p":8.5,"g":"Chicken satay","th":"ไก่สะเต๊ะ","d":"Grilled marinated chicken tenders in curry powder and turmeric, served with crushed peanut sauce, toast and fresh cucumber salad. Add $2 for shrimp or beef."},{"n":"Pik Kai Tod","p":10.5,"g":"Fried chicken wings","th":"ปีกไก่ทอด"},{"n":"Wing Zabb","p":11.0,"th":"ปีกไก่แซ่บ"},{"n":"Tiger Cry Steak","p":12.5,"th":"เสือร้องไห้","d":"Sliced NY strip steak charbroiled to your preferred temp, served with our house spicy fish sauce and toasted rice powder."},{"n":"Rice Crackers with Creamy Coconut Dip","p":9.5,"th":"ข้าวตังหน้าตั้ง"},{"n":"Sugarcane Shrimp","p":12.0,"th":"กุ้งพันอ้อย","d":"Deep-fried minced shrimp mousse wrapped around a sugarcane."},{"n":"Fried Squid Tentacles","p":11.0,"th":"หนวดปลาหมึกทอด"},{"n":"Edamame","p":6.5},{"n":"Hommali Sampler","p":13.5,"d":"3 Crab Rangoon, 3 potstickers, 4 fried tofu, 3 fried shrimp shumai and 3 fried wontons."}]},{"en":"Soups","th":"ต้ม","items":[{"n":"Tom Yum","p":7.5,"g":"Hot and sour soup","th":"ต้มยำ","d":"Hot and sour soup with your choice of protein, mushrooms, lemongrass, kaffir lime leaves, tomato and cilantro.","pro":"B"},{"n":"Tom Kha","p":7.5,"g":"Coconut soup","th":"ต้มข่า","d":"Hot and sour light coconut soup with your choice of protein, mushrooms, lemongrass, kaffir lime leaves and cilantro.","pro":"B"},{"n":"Hom Mali Rice Soup","p":7.5,"th":"ข้าวต้ม","d":"Boiled rice in clear aromatic broth with shrimp, marinated ground chicken, celery, green onion and fresh ginger, topped with cilantro."},{"n":"Vegetable and Tofu Soup","p":7.5,"th":"แกงจืดเต้าหู้","d":"Mixed vegetable and soft tofu in a clear vegetable broth, topped with cilantro."},{"n":"Wonton Soup","p":7.5,"th":"เกี๊ยวน้ำ","d":"Marinated ground chicken wrapped in wonton sheet, bean sprouts and green onions in a clear aromatic broth."},{"n":"Miso Soup","p":4.5,"d":"Add $1 for spicy miso soup."}]},{"en":"Salads","th":"ยำ","items":[{"n":"Som Tum","p":10.5,"g":"Papaya salad","th":"ส้มตำ","d":"Shredded green papaya with garlic, peanut, long beans, tomato, lime juice and dried shrimp."},{"n":"Ar Jard","p":7.5,"g":"Cucumber salad","th":"อาจาด","d":"Diced cucumber on a bed of lettuce, topped with sliced red onion, carrot, dressed in a sweet and sour vinaigrette."},{"n":"Naem Sod","p":11.5,"g":"Ginger chicken salad","th":"แหนมสด","d":"Steamed ground chicken, fresh ginger, carrot, roasted peanuts, hot pepper, onions and cilantro with Thai spicy and sour dressing."},{"n":"Tofu Salad","p":11.5,"th":"ยำเต้าหู้","d":"Fried tofu, fresh ginger, carrot, roasted cashew nuts, hot pepper, onions and cilantro with Thai spicy and sour dressing."},{"n":"NY Steak Salad","p":15.5,"th":"ยำเนื้อ","d":"Sliced NY strip steak salad in spicy and sour dressing with onion, cilantro, green onion and mint leaves."},{"n":"Grilled Pork Steak Salad","p":13.5,"th":"ยำหมูย่าง"}]},{"en":"Noodles","th":"ก๋วยเตี๋ยว","items":[{"n":"Classic Pad Thai","p":13.5,"th":"ผัดไทย","d":"Stir-fried fresh thin rice noodles with your choice of protein, egg, bean sprouts, chives in house tamarind sauce, served with crushed peanuts, chive and lime.","pro":"A"},{"n":"Pad See-iew","p":13.5,"th":"ผัดซีอิ๊ว","d":"Stir-fried wide rice noodles with your choice of protein, Chinese broccoli and egg in a brown soy sauce.","pro":"A"},{"n":"Pad Kee Mao","p":13.5,"th":"ผัดขี้เมา","d":"Stir-fried wide rice noodles with your choice of protein, egg, bean sprouts, Thai basil, onion, bell pepper, carrots and tomato.","pro":"A"},{"n":"Khao Soy","p":13.5,"th":"ข้าวซอย","d":"Steamed egg noodles with your choice of protein in yellow curry light coconut soup, shallot and crispy egg noodles.","pro":"A"},{"n":"Khua Kai","p":13.5,"th":"คั่วไก่","d":"Stir-fried wide rice noodles with your choice of protein, egg, garlic and green onion.","pro":"A"},{"n":"Rama Noodles","p":13.5,"th":"พระรามลงสรง","d":"Steamed wide rice noodles with your choice of protein, broccoli, carrots and crushed peanut sauce.","pro":"A"},{"n":"Lard Na","p":12.5,"th":"ราดหน้า","d":"Stir-fried wide rice noodles with your choice of protein and Chinese broccoli in thick savory broth.","pro":"A"},{"n":"Pad Woon Sen","p":13.5,"th":"ผัดวุ้นเส้น","d":"Stir-fried bean thread noodles with your choice of protein, egg, onions, carrots and bean sprouts.","pro":"A"},{"n":"Pad Woon Sen Tom Yum Talay","p":16.5,"th":"ผัดวุ้นเส้นต้มยำทะเล","d":"Stir-fried hot and sour bean thread noodles with shrimp, scallops, squid, spicy shrimp paste, egg, tomato, mushroom, shallots, kaffir lime leaves, onions, basil and cilantro."}]},{"en":"Fried rice","th":"ข้าวผัด","items":[{"n":"Thai Fried Rice","p":13.5,"th":"ข้าวผัด","d":"Thai fried rice with your choice of protein, egg, green onion, tomato, garlic and Chinese broccoli.","pro":"A"},{"n":"Kra Pow Fried Rice","p":13.5,"g":"Basil fried rice","th":"ข้าวผัดกะเพรา","d":"Thai spicy basil fried rice with your choice of protein, egg, green beans, Thai chili, green onion and garlic.","pro":"A"},{"n":"Cashew Fried Rice","p":13.5,"th":"ข้าวผัดเม็ดมะม่วง","d":"Cashew fried rice with your choice of protein, egg, pineapple, green onion, garlic.","pro":"A"},{"n":"Green Curry Fried Rice","p":13.5,"th":"ข้าวผัดแกงเขียวหวาน","d":"Green curry fried rice with your choice of protein, Thai eggplant, egg, Thai basil, kaffir lime leaves and snow peas.","pro":"A"},{"n":"Koon Cheng Fried Rice","p":13.5,"th":"ข้าวผัดกุนเชียง"},{"n":"Tom Yum Fried Rice","p":16.5,"th":"ข้าวผัดต้มยำ","d":"Hot and sour fried rice with jumbo shrimp, seasonal mushrooms, egg, spicy shrimp paste, Thai basil, fried shallots, kaffir lime leaves and cilantro."},{"n":"NY Steak Strip Fried Rice","p":18.5,"d":"Sliced NY strip steak over fried rice with Chinese broccoli, onions, green onion, tomato, egg and garlic."}]},{"en":"Curries","th":"แกง","items":[{"n":"Panang","p":13.5,"th":"พะแนง","d":"Panang curry with your choice of protein, peanut butter, Thai basil and bell peppers.","pro":"A"},{"n":"Massaman","p":13.5,"th":"มัสมั่น","d":"Massaman curry with your choice of protein, potato, onions and peanuts.","pro":"A"},{"n":"Green Curry","p":13.5,"th":"แกงเขียวหวาน","d":"Green curry with your choice of protein, bell pepper, Thai eggplant, Thai basil and kaffir lime leaves.","pro":"A"}]},{"en":"Entrees","th":"กับข้าว","items":[{"n":"Pad Kra Pow","p":13.5,"g":"Basil","th":"ผัดกะเพรา","d":"Ground chicken or your choice of protein sautéed with Thai basil, Thai chili and garlic served with sunny side up egg.","pro":"A"},{"n":"Pad Khing","p":13.5,"g":"Ginger","th":"ผัดขิง","d":"Your choice of protein sautéed with ginger, seasonal mushrooms, carrots and onions.","pro":"A"},{"n":"Pad Ma Moung Himapann","p":13.5,"g":"Cashew","th":"ผัดเม็ดมะม่วงหิมพานต์","d":"Your choice of protein sautéed with cashew nuts, onions, green onion, bell pepper, dried chili and pineapple.","pro":"A"},{"n":"Tod Kra Tiem","p":13.5,"g":"Garlic","th":"ทอดกระเทียม","d":"Your choice of protein stir-fried with garlic and black pepper sauce, green onion, crunchy garlic and cilantro.","pro":"A"},{"n":"Pad Prik Khing","p":13.5,"g":"Sweet and spicy curry","th":"ผัดพริกขิง","d":"Your choice of protein sautéed with sweet and spicy chili paste, green beans and kaffir lime leaves.","pro":"A"},{"n":"Pad Phak Roum","p":13.5,"g":"Mixed vegetables","th":"ผัดผักรวม","d":"Sautéed mixed vegetables with garlic.","pro":"A"},{"n":"Broccoli Dish","p":13.5,"th":"ผัดบร็อคโคลี่","d":"American broccoli and carrot with garlic.","pro":"A"},{"n":"Peanut Sauce Lover","p":13.5,"d":"Onion, bell pepper, cashew and carrot.","pro":"A"},{"n":"Sweet Chili","p":13.5,"d":"Onion, dried chili, cashew nut, bell pepper, basil and chili oil with soy bean.","pro":"A"},{"n":"Kai Yod Ya","p":13.5,"g":"Lime chicken","d":"Deep-fried battered chicken tenders served with creamy lime sauce."},{"n":"Hor Mok Talay","p":18.5,"th":"ห่อหมกทะเล","d":"Steamed seafood red curry with jumbo lump crab, shrimp, scallop, mussels, squid, bell peppers, Thai basil and kaffir lime leaves, served in a coconut shell."}]},{"en":"Desserts","th":"ของหวาน","items":[{"n":"Mango with Sweet Sticky Rice","th":"ข้าวเหนียวมะม่วง","p":7.0},{"n":"Banana in Sweet Sticky Rice","th":"ข้าวต้มมัด","p":5.5},{"n":"Thai Custard","th":"สังขยา","p":5.5},{"n":"Thai Custard with Sweet Sticky Rice","th":"ข้าวเหนียวสังขยา","p":6.5}]},{"en":"Sides","th":"เครื่องเคียง","items":[{"n":"Jasmine Rice","th":"ข้าวหอมมะลิ","p":3.5,"x":"small"},{"n":"Jasmine Rice","p":4.0,"x":"large"},{"n":"Brown Rice","th":"ข้าวกล้อง","p":4.0,"x":"small"},{"n":"Brown Rice","p":5.5,"x":"large"},{"n":"Sticky Rice","th":"ข้าวเหนียว","p":4.0},{"n":"Sweet Sticky Rice","th":"ข้าวเหนียวมูน","p":4.0},{"n":"Peanut Sauce","p":4.0}]}],"combos":[{"n":"Thai Fried Rice","p":17.5},{"n":"Kra Pow Fried Rice","p":17.5},{"n":"Green Curry Fried Rice","p":17.5},{"n":"Pad Thai","p":17.5},{"n":"Pad See-iew","p":17.5},{"n":"Pad Woon Sen","p":17.5},{"n":"Broccoli Dish","p":17.5},{"n":"Pad Khing (ginger)","p":17.5},{"n":"Pad Phak Roum (mixed vegetables)","p":17.5},{"n":"Massaman","p":20.5},{"n":"Tom Yum Fried Rice","p":17.5}],"lunch":[{"n":"Thai Fried Rice","p":9.99},{"n":"Kra Pow Fried Rice","p":9.99},{"n":"Pad Thai","p":9.99},{"n":"Pad Kee Mao","p":9.99},{"n":"Pad See-iew","p":9.99},{"n":"Khua Kai","p":9.99},{"n":"Pad Khing","p":9.99},{"n":"Pad Kra Pow","p":9.99},{"n":"Cashew Dish","p":9.99},{"n":"Mixed Vegetables","p":9.99},{"n":"Broccoli Dish","p":9.99},{"n":"Garlic Dish","p":9.99}],"drinks":[{"n":"Thai Iced Tea","th":"ชาเย็น","p":3.5},{"n":"Thai Iced Coffee","th":"กาแฟเย็น","p":3.5},{"n":"Thai Tea Lemonade","th":"ชามะนาว","p":3.5},{"n":"Fresh Young Coconut","th":"มะพร้าวอ่อน","p":6.0},{"n":"Coca-Cola","p":1.75},{"n":"Diet Coke","p":1.75},{"n":"Sprite","p":1.75},{"n":"Bottled Water","p":1.5}]};
+
+/* ---------- facts about the restaurant, from hommalichicago.com and its Toast page as read on 2026-11-17 ---------- */
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const DAYS_TH = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'];
+/* In Thailand each day of the week has a colour. Sunday red, Monday yellow, Tuesday pink, Wednesday green, Thursday orange, Friday blue, Saturday purple. */
+const DAY_COLOURS = ['#d0312d', '#efbe33', '#e86aa6', '#2e9b57', '#f08a24', '#3a8fd6', '#7a3fb8'];
+/* minutes after midnight, Chicago time. The kitchen breaks from 3:00 to 4:30 every day. */
+const BREAK = [900, 990];
+const HOURS = [
+  { open: 720, close: 1260 },     // Sunday 12:00 to 9:00 (the site prints "12:00 am", which can only mean noon)
+  { open: 660, close: 1260 },     // Monday to Friday 11:00 to 9:00
+  { open: 660, close: 1260 }, { open: 660, close: 1260 }, { open: 660, close: 1260 }, { open: 660, close: 1260 },
+  { open: 720, close: 1260 },     // Saturday 12:00 to 9:00
+];
+const TOAST = 'https://order.toasttab.com/online/hom-mali';
+const PHONE = '(312) 664-3400';
+
+/* the three dishes Toast shows as featured, the khao soy ABC7 covered, the soup that carries the name, and tom yum */
+const FAVOURITES = ['Classic Pad Thai', 'Khao Soy', 'Pad See-iew', 'Pad Kee Mao', 'Hom Mali Rice Soup', 'Tom Yum'];
+
+/* short excerpts from Google reviews, read 2026-11-17 */
+const QUOTES = [
+  'My pad kee mao from this place is outstanding.',
+  'This is my go-to Thai food for takeout in the city!',
+  'One of my fav crab rangoon place now!',
+];
+
+/* protein add-ons, from the menu on hommalichicago.com. A: noodles, fried rice, curries, entrees. B: soups. */
+const PRO = {
+  labels: ['with tofu or vegetables', 'with chicken, beef or pork', 'with shrimp', 'with seafood or pork belly'],
+  A: [0, 1, 2, 3],
+  B: [0, 0, 1, 2],
+  labelsB: ['with tofu or vegetables', 'with chicken', 'with shrimp', 'with seafood'],
+};
+const MENUS = {
+  main: { title: 'Food', th: 'อาหาร', when: 'Prices are what each dish costs when you order online. Where a dish comes with a choice of protein, the price follows the choice above.' },
+  combos: { title: 'Combo sets', th: 'ชุดคอมโบ', when: 'Each one comes with a Thai appetizer. Add a special drink for $1.75 and a second appetizer for $5.' },
+  lunch: { title: 'Lunch specials', th: 'อาหารกลางวัน', when: '$9.99 each, with one veggie egg roll and a soda (Coke, Diet Coke or Sprite).' },
+  drinks: { title: 'Drinks', th: 'เครื่องดื่ม', when: '' },
+};
+const MENU_NOTES = {
+  main: [['Choice of protein', 'Tofu or vegetables are included. Chicken, beef or pork add $1, shrimp adds $2, seafood (shrimp, squid and scallop) or pork belly adds $3. For tom yum and tom kha, shrimp adds $1 and seafood adds $2.'], ['Rice', 'Any rice can be swapped for brown rice for $1.50.'], ['Online orders', 'Final prices and what is in stock are set on Toast when you order.']],
+  combos: [['Choice of protein', 'Choose it on Toast when you order. Shrimp and seafood cost extra.'], ['Online orders', 'Final prices are set on Toast when you order.']],
+  lunch: [['Choice of protein', 'Tofu or vegetables are included. Chicken, beef or pork add $1, shrimp adds $2, seafood or pork belly adds $3.'], ['When', 'Ask us which days and hours the lunch specials run.']],
+  drinks: [['Online orders', 'Final prices and what is in stock are set on Toast when you order.']],
+};
+
+/* ---------- core: helpers, clock, state, router, overlays ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => n == null ? '' : (Number.isInteger(n) ? '$' + n.toLocaleString('en-US') : '$' + n.toFixed(2));
+const fmtT = m => { const h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? 'pm' : 'am', hh = ((h + 11) % 12) + 1; return hh + ':' + String(mm).padStart(2, '0') + ' ' + ap; };
+const fmtEnd = (m, len) => fmtT(m + len);
+
+/* The site runs on the restaurant's clock (Chicago), wherever the visitor is. */
+const WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+function chicagoNow() {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+  const g = t => (parts.find(p => p.type === t) || {}).value;
+  let h = parseInt(g('hour'), 10); if (h === 24) h = 0;
+  return { d: WD[g('weekday')], mins: h * 60 + parseInt(g('minute'), 10) };
+}
+
+/* demo state, kept in memory and mirrored to localStorage as a convenience */
+const STATE = { people: [], events: [], staff: false, seeded: false };
+try { const s = JSON.parse(localStorage.getItem('hm-concept-1') || 'null'); if (s && Array.isArray(s.events) && Array.isArray(s.people)) Object.assign(STATE, s); } catch (e) {}
+function save() { try { localStorage.setItem('hm-concept-1', JSON.stringify(STATE)); } catch (e) {} }
+
+/* staff records: one row per person, one event per thing they asked for. Every form on the site writes here. */
+const STATUSES = ['New', 'Replied', 'Booked', 'Closed'];
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function personFor(p) {
+  if (!p) return null;
+  const name = String(p.name || [p.first, p.last].filter(Boolean).join(' ')).trim();
+  let email = String(p.email || '').trim(), phone = String(p.phone || '').trim();
+  if (p.contact) { const c = String(p.contact).trim(); if (c.includes('@')) email = email || c; else phone = phone || c; }
+  const key = (email || phone || name).toLowerCase(); if (!key) return null;
+  let rec = STATE.people.find(x => x.key === key);
+  if (!rec) { rec = { id: uid('p'), key, name, email, phone, status: 'New', notes: '', first: Date.now(), last: Date.now() }; STATE.people.push(rec); }
+  else { if (name) rec.name = name; if (email) rec.email = email; if (phone) rec.phone = phone; }
+  return rec;
+}
+function inboxAdd(kind, title, body, person) {
+  const rec = personFor(person), ts = Date.now();
+  STATE.events.unshift({ id: uid('e'), pid: rec ? rec.id : null, kind, title, body, ts });
+  if (rec) rec.last = ts;
+  save(); renderInbox(); if (currentPage === 'admin') renderAdmin();
+  return rec;
+}
+const dayKey = ts => new Date(ts).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
+function fmtWhen(ts) {
+  const t = new Date(ts).toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' }).toLowerCase();
+  const d = dayKey(ts);
+  if (d === dayKey(Date.now())) return 'Today ' + t;
+  if (d === dayKey(Date.now() - 864e5)) return 'Yesterday ' + t;
+  return new Date(ts).toLocaleDateString('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric' }) + ', ' + t;
+}
+
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+
+/* overlays */
+const OV = { open: null };
+function openOverlay(id) {
+  closeOverlay();
+  const el = $('#' + id); el.classList.add('on'); el.setAttribute('aria-hidden', 'false');
+  $('#scrim').classList.add('on'); document.body.classList.add('locked'); OV.open = id;
+}
+function closeOverlay() {
+  if (!OV.open) return;
+  const el = $('#' + OV.open); el.classList.remove('on'); el.setAttribute('aria-hidden', 'true');
+  $('#scrim').classList.remove('on'); document.body.classList.remove('locked'); OV.open = null;
+}
+function openMenu() { $('#nav-menu').classList.add('on'); $('#nav-menu').setAttribute('aria-hidden', 'false'); document.body.classList.add('locked'); }
+function closeMenu() { $('#nav-menu').classList.remove('on'); $('#nav-menu').setAttribute('aria-hidden', 'true'); if (!OV.open) document.body.classList.remove('locked'); }
+
+/* router: plain #names only. A few names are sections inside a page. */
+const PAGES = ['home', 'menu', 'catering', 'about', 'visit', 'admin'];
+const INSIDE = { message: ['visit', 'sec-message'] };
+const TITLES = { home: 'Hom Mali website concept', menu: 'Menu | Hom Mali concept', catering: 'Catering and groups | Hom Mali concept', about: 'About | Hom Mali concept', visit: 'Hours and location | Hom Mali concept', admin: 'Staff | Hom Mali concept' };
+let currentPage = null, afterRoute = null;
+function route() {
+  let h = (location.hash || '#home').slice(1), target = null;
+  if (INSIDE[h]) { target = INSIDE[h][1]; h = INSIDE[h][0]; }
+  if (!PAGES.includes(h)) h = 'home';
+  if (h !== currentPage) {
+    $$('.page').forEach(p => p.classList.toggle('on', p.dataset.page === h));
+    $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === h));
+    document.title = TITLES[h];
+    currentPage = h;
+    if (h === 'menu') renderMenu();
+    if (h === 'home' || h === 'visit') renderStatus();
+    document.body.classList.toggle('admin', h === 'admin');
+    if (h === 'admin') renderAdmin();
+  }
+  if (target) { const el = document.getElementById(target); if (el) el.scrollIntoView(); } else window.scrollTo(0, 0);
+  if (afterRoute) { const f = afterRoute; afterRoute = null; f(); }
+}
+window.addEventListener('hashchange', route);
+
+/* one listener for every data-action */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-action], [data-ptab-go], [data-jump]');
+  if (!t) return;
+  if (t.dataset.ptabGo) { pitchTab(t.dataset.ptabGo); return; }
+  if (t.dataset.jump) { const el = document.getElementById(t.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth' }); return; }
+  const a = t.dataset.action;
+  if (a === 'menu-open') openMenu();
+  else if (a === 'menu-close') closeMenu();
+  else if (a === 'overlay-close') closeOverlay();
+  else if (a === 'pitch-open') openOverlay('pitch');
+  else if (a === 'pitch-jump') closeOverlay();
+  else if (a === 'order') { closeMenu(); openOrder(); }
+  else if (a === 'adm') adminAction(t);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeOverlay(); closeMenu(); } });
+
+/* pitch notes */
+function pitchTab(name) {
+  $$('.ptabs button').forEach(b => b.classList.toggle('on', b.dataset.ptab === name));
+  $$('.pitch__body > section').forEach(s => s.classList.toggle('on', s.dataset.ptab === name));
+  $('.pitch__body').scrollTop = 0;
+  if (!$('#pitch').classList.contains('on')) openOverlay('pitch');
+}
+$$('.ptabs button').forEach(b => b.addEventListener('click', () => pitchTab(b.dataset.ptab)));
+function renderInbox() {
+  const box = $('#inbox'), cnt = $('#inbox-cnt'), mine = STATE.events.filter(e => !e.sample);
+  if (!mine.length) { box.innerHTML = '<p class="inbox-empty">Nothing yet. Send a catering request or a message, or click through to Toast from Order online, and it shows up here and in the portal.</p>'; cnt.hidden = true; return; }
+  cnt.hidden = false; cnt.textContent = mine.length;
+  box.innerHTML = mine.map(e => { const p = STATE.people.find(x => x.id === e.pid); return `<div class="inbox-item"><div class="kind"><span>${esc(e.kind)}</span><span>${esc(fmtWhen(e.ts))}</span></div><b>${p ? esc(p.name) + ': ' : ''}${esc(e.title)}</b><p>${esc(e.body)}</p></div>`; }).join('');
+}
+
+/* ---------- rendering: open, on a break or closed; hours; dishes; menu ---------- */
+function openState() {
+  const now = chicagoNow(), h = HOURS[now.d], m = now.mins;
+  const tomorrow = HOURS[(now.d + 1) % 7];
+  if (m < h.open) return { key: 'closed', now, text: 'Closed now. Opens today at ' + fmtT(h.open) };
+  if (m < BREAK[0]) return { key: 'open', now, text: 'Open now until ' + fmtT(BREAK[0]) + ', then a break until ' + fmtT(BREAK[1]) };
+  if (m < BREAK[1]) return { key: 'break', now, text: 'On the afternoon break. Back at ' + fmtT(BREAK[1]) };
+  if (m < h.close) return { key: 'open', now, text: 'Open now until ' + fmtT(h.close) };
+  return { key: 'closed', now, text: 'Closed now. Opens tomorrow at ' + fmtT(tomorrow.open) };
+}
+function renderStatus() {
+  const s = openState();
+  ['#status', '#status-visit'].forEach(id => { const el = $(id); if (!el) return; el.classList.toggle('is-open', s.key === 'open'); el.classList.toggle('is-break', s.key === 'break'); $('span', el).textContent = s.text; });
+  const h = HOURS[s.now.d];
+  $('#tn-hours').textContent = 'Open today, ' + fmtT(h.open) + ' to ' + fmtT(h.close);
+  $('#tn-hours-sub').textContent = 'With a break from ' + fmtT(BREAK[0]) + ' to ' + fmtT(BREAK[1]) + '.';
+  $('#band-status').textContent = s.text + '.';
+  renderHours();
+}
+function renderHours() {
+  const today = chicagoNow().d, order = [1, 2, 3, 4, 5, 6, 0];
+  const html = order.map(d => { const h = HOURS[d]; return `<tr class="${d === today ? 'is-today' : ''}"><td><i style="--c:${DAY_COLOURS[d]}"></i>${DAYS[d]}</td><td lang="th">${DAYS_TH[d]}</td><td>${fmtT(h.open)} to ${fmtT(BREAK[0])}<br>${fmtT(BREAK[1])} to ${fmtT(h.close)}</td></tr>`; }).join('');
+  ['#hours', '#hours-home'].forEach(id => { const t = $(id); if (t) t.innerHTML = '<tbody>' + html + '</tbody>'; });
+}
+
+/* menu */
+const MSTATE = { tab: 'main', q: '', pro: 0 };
+function priceOf(i) { return i.pro ? i.p + PRO[i.pro][MSTATE.pro] : i.p; }
+function dishHTML(i) {
+  const withp = i.pro ? (i.pro === 'B' ? PRO.labelsB : PRO.labels)[MSTATE.pro] : '';
+  return `<div class="dish"><div class="dish__top"><span class="dish__name">${esc(i.n)}${i.x ? `<small>${esc(i.x)}</small>` : ''}${i.g ? `<small>${esc(i.g)}</small>` : ''}${i.th ? `<span class="dish__th" lang="th">${esc(i.th)}</span>` : ''}</span><span class="dish__dots"></span><span class="dish__price">${money(priceOf(i))}</span></div>${withp ? `<small class="dish__with">${withp}</small>` : ''}${i.d ? `<p>${esc(i.d)}</p>` : ''}</div>`;
+}
+function renderFav() {
+  const all = MENU.main.flatMap(s => s.items);
+  $('#fav').innerHTML = FAVOURITES.map(n => all.find(i => i.n === n)).filter(Boolean).map(i => `<div class="fav__item"><span class="fav__th" lang="th">${esc(i.th)}</span><span class="fav__name">${esc(i.n)}${i.g ? `<small>${esc(i.g)}</small>` : ''}</span><span class="fav__price">from ${money(i.p)}</span>${i.d ? `<p>${esc(i.d)}</p>` : ''}</div>`).join('');
+}
+function renderQuotes() {
+  $('#quotes').innerHTML = QUOTES.map(q => `<blockquote class="quote"><p>“${esc(q)}”</p><cite>From a Google review</cite></blockquote>`).join('');
+}
+function renderMenu() {
+  const tab = MSTATE.tab, q = MSTATE.q.toLowerCase(), M = MENUS[tab];
+  $$('#mtabs button').forEach(b => { const on = b.dataset.menu === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  $$('#m-pro button').forEach(b => { const on = Number(b.dataset.pro) === MSTATE.pro; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  $('#m-protein').hidden = tab !== 'main';
+  $('#m-title').innerHTML = esc(M.title) + `<small class="th" lang="th">${M.th}</small>`; $('#m-when').textContent = M.when; $('#m-when').hidden = !M.when;
+  const match = i => !q || (i.n + ' ' + (i.g || '') + ' ' + (i.d || '') + ' ' + (i.th || '')).toLowerCase().includes(q);
+  const secs = (tab === 'main' ? MENU.main : [{ en: M.title, th: M.th, items: MENU[tab], flat: true }]).map((s, n) => ({ n, s, items: s.items.filter(match) })).filter(x => x.items.length);
+  $('#m-jump').innerHTML = tab === 'main' ? secs.map(x => `<button class="u" type="button" data-jump="msec-${x.n}">${esc(x.s.en)}</button>`).join('') : '';
+  const total = secs.reduce((a, x) => a + x.items.length, 0);
+  $('#m-body').innerHTML = (q ? `<p class="note" style="padding-top:18px">${total} ${total === 1 ? 'dish' : 'dishes'} matching “${esc(MSTATE.q)}”. <button class="u" type="button" id="m-clear">Show everything</button></p>` : '')
+    + (secs.length ? secs.map(x => `<section class="msec" id="msec-${x.n}" style="scroll-margin-top:60px">${x.s.flat ? '' : `<h2 class="h-m">${esc(x.s.en)}<small class="th" lang="th">${x.s.th}</small></h2>`}<div class="mcols${x.items.every(i => !i.d) ? ' mcols--3' : ''}">${x.items.map(dishHTML).join('')}</div></section>`).join('')
+      : `<p class="kempty">Nothing on this menu matches that.</p>`);
+  const c = $('#m-clear'); if (c) c.addEventListener('click', () => { MSTATE.q = ''; $('#m-q').value = ''; renderMenu(); });
+  $('#m-notes').innerHTML = MENU_NOTES[tab].map(n => `<p><b>${n[0]}.</b> ${n[1]}</p>`).join('');
+}
+$$('#mtabs button').forEach(b => b.addEventListener('click', () => { MSTATE.tab = b.dataset.menu; renderMenu(); }));
+$$('#m-pro button').forEach(b => b.addEventListener('click', () => { MSTATE.pro = Number(b.dataset.pro); renderMenu(); }));
+$('#m-q').addEventListener('input', e => { MSTATE.q = e.target.value.trim(); renderMenu(); });
+
+/* ---------- staff portal (#admin). On the real site this sits behind a staff login. ---------- */
+const ADM = { tab: 'people', filter: '', q: '', sel: null };
+const ST_CLASS = { 'New': 'st-new', 'Replied': 'st-contacted', 'Booked': 'st-wl', 'Closed': 'st-member' };
+
+/* Sample people, so the portal has something in it the first time it is opened. They are tagged and can be removed. */
+function seedSamples() {
+  if (STATE.seeded) return; STATE.seeded = true;
+  const H = 36e5, now = Date.now();
+  const rows = [
+    { h: 2,  kind: 'Toast', title: 'Order online', body: 'Left the site to order on Toast.' },
+    { h: 4,  p: { name: 'Maya R.', email: 'maya.r@example.com', phone: '312-555-0142' }, status: 'New', kind: 'Catering request', title: 'Catering, for pickup, 25 people', body: 'A Friday in December. Pad thai and green curry, half of it vegetarian. Budget around $400.' },
+    { h: 7,  kind: 'Toast', title: 'Order online', body: 'Left the site to order on Toast.' },
+    { h: 9,  kind: 'Toast', title: 'Order online', body: 'Left the site to order on Toast.' },
+    { h: 26, p: { name: 'Dan K.', email: 'dan.k@example.com' }, status: 'Replied', notes: 'Sent him two menus. He is checking with his team.', kind: 'Catering request', title: 'Catering, delivered, 40 people', body: 'A Tuesday in January, office lunch. Needs it by 11:45.' },
+    { h: 31, p: { name: 'Priya S.', phone: '312-555-0188' }, status: 'New', kind: 'Message', title: 'A question', body: 'Is the khao soy made with chicken stock? Asking for a vegetarian friend.' },
+    { h: 52, p: { name: 'Chris L.', email: 'chris.l@example.com', phone: '312-555-0125' }, status: 'Booked', notes: 'Confirmed for 12 at 6:30. Two tables pushed together.', kind: 'Catering request', title: 'A group dinner at the restaurant, 12 people', body: 'A Saturday in December, before a show at Second City.' },
+    { h: 54, kind: 'Toast', title: 'Order online', body: 'Left the site to order on Toast.' },
+    { h: 98, p: { name: 'Ana M.', email: 'ana.m@example.com' }, status: 'Closed', notes: 'Refunded the missing egg roll on Toast.', kind: 'Message', title: 'An order I placed', body: 'My order was missing the veggie egg roll.' },
+  ];
+  rows.forEach((r, n) => {
+    const ts = now - r.h * H; let pid = null;
+    if (r.p) { pid = 'ps' + n; STATE.people.push({ id: pid, key: 'sample-' + n, name: r.p.name, email: r.p.email || '', phone: r.p.phone || '', status: r.status, notes: r.notes || '', first: ts, last: ts, sample: true }); }
+    STATE.events.push({ id: 'es' + n, pid, kind: r.kind, title: r.title, body: r.body, ts, sample: true });
+  });
+  STATE.events.sort((a, b) => b.ts - a.ts);
+  save();
+}
+
+const eventsOf = p => STATE.events.filter(e => e.pid === p.id);
+function nextStep(p) {
+  const e = eventsOf(p)[0], k = e ? e.kind : '';
+  if (p.status === 'Replied') return 'Waiting on them. Follow up if you haven’t heard back.';
+  if (p.status === 'Booked') return 'Nothing to do. It is confirmed.';
+  if (p.status === 'Closed') return 'Nothing to do.';
+  if (k === 'Catering request') return 'Reply with a menu and a price for their date and headcount.';
+  return 'Reply to them.';
+}
+const tags = p => (p.sample ? '<span class="tag2">Sample</span>' : '');
+
+function detailHTML(p, withName) {
+  const ev = eventsOf(p);
+  return `<div class="pd">
+    ${withName ? `<h2 class="h-m">${esc(p.name || 'No name given')}</h2>` : ''}
+    <div class="pd__tags">${tags(p)}</div>
+    <dl class="pd__info">
+      <div><dt>Email</dt><dd>${p.email ? `<a class="u" href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : 'Not given'}</dd></div>
+      <div><dt>Phone</dt><dd>${p.phone ? `<a class="u" href="tel:${esc(p.phone.replace(/[^0-9+]/g, ''))}">${esc(p.phone)}</a>` : 'Not given'}</dd></div>
+      <div><dt>First seen</dt><dd>${esc(fmtWhen(p.first))}</dd></div>
+    </dl>
+    <p class="q">Status</p>
+    <div class="pd__status">${STATUSES.map(s => `<button type="button" class="${p.status === s ? 'on' : ''}" data-action="adm" data-do="status" data-id="${p.id}" data-s="${s}" aria-pressed="${p.status === s}">${s}</button>`).join('')}</div>
+    <div class="pd__next"><b>Next step</b>${esc(nextStep(p))}</div>
+    <label class="field"><span>Notes</span><textarea data-adm-notes="${p.id}" placeholder="Anything the next person to pick this up should know">${esc(p.notes)}</textarea></label>
+    <p class="q" style="margin-top:22px">History</p>
+    <ol class="pd__log">${ev.map(e => `<li><span>${esc(fmtWhen(e.ts))}</span><b>${esc(e.kind)}</b> ${esc(e.title)}<p>${esc(e.body)}</p></li>`).join('')}</ol>
+  </div>`;
+}
+
+function peopleList() {
+  const q = ADM.q.toLowerCase();
+  return STATE.people.filter(p => (!ADM.filter || p.status === ADM.filter) && (!q || (p.name + ' ' + p.email + ' ' + p.phone).toLowerCase().includes(q))).sort((a, b) => b.last - a.last);
+}
+const wide = () => window.matchMedia('(min-width: 1021px)').matches;
+function renderPeople() {
+  const list = peopleList(), box = $('#adm-list'); if (!box) return;
+  if (wide() && (!ADM.sel || !list.some(p => p.id === ADM.sel))) ADM.sel = list[0] ? list[0].id : null;
+  box.innerHTML = list.length ? list.map(p => { const e = eventsOf(p)[0]; return `<button type="button" class="prow${ADM.sel === p.id ? ' on' : ''}" data-action="adm" data-do="open" data-id="${p.id}">
+      <span class="prow__name">${esc(p.name || 'No name given')}${tags(p)}</span>
+      <span class="prow__last">${e ? `<b>${esc(e.kind)}</b> ${esc(e.title)}` : ''}</span>
+      <span class="prow__status ${ST_CLASS[p.status]}">${esc(p.status)}</span>
+      <span class="prow__when">${esc(fmtWhen(p.last))}</span>
+    </button>`; }).join('') : `<p class="kempty">${STATE.people.length ? 'Nobody matches that. Clear the search or pick another status.' : 'Nobody yet. Catering requests and messages from the site appear here.'}</p>`;
+  const d = $('#adm-detail'), p = STATE.people.find(x => x.id === ADM.sel);
+  if (d) d.innerHTML = p ? detailHTML(p, true) : '<p class="kempty" style="border:0">Pick a person to see their details.</p>';
+  if (p && !wide() && OV.open === 'sheet' && $('#sheet').dataset.person === p.id) personSheet(p);
+}
+function personSheet(p) {
+  sheetSet('Staff portal', p.name || 'No name given', detailHTML(p, false), `<span></span><button class="btn btn-red" type="button" data-action="overlay-close">Done</button>`);
+  $('#sheet').dataset.person = p.id;
+  if (OV.open !== 'sheet') openOverlay('sheet');
+}
+
+function renderAdmin() {
+  const root = $('#adm-root');
+  $('#adm-out').hidden = !STATE.staff;
+  if (!STATE.staff) {
+    root.innerHTML = `<div class="wrap adm__gate">
+      <h1 class="h-xl">Staff portal</h1>
+      <p class="lead">The staff side of the site. Every catering request and message lands here, one row per person, so nothing gets lost between the phone, the counter and an inbox.</p>
+      <div class="btn-row" style="margin-top:28px"><button class="btn btn-red" type="button" data-action="adm" data-do="in">Open the portal</button></div>
+      <p class="note" style="margin-top:18px;max-width:34em">On the live site this page is at /admin behind a staff login. This concept has no password.</p>
+    </div>`;
+    return;
+  }
+  const ev = STATE.events, ppl = STATE.people, cnt = s => ppl.filter(p => p.status === s).length;
+  const samples = ppl.filter(p => p.sample).length;
+  const stats = [
+    [cnt('New'), 'people to reply to'],
+    [ev.filter(e => e.kind === 'Catering request').length, 'catering and group requests'],
+    [ev.filter(e => e.kind === 'Message').length, 'messages'],
+    [ev.filter(e => e.kind === 'Toast').length, 'click-throughs to Toast'],
+  ];
+  const today = new Date().toLocaleDateString('en-US', { timeZone: 'America/Chicago', weekday: 'long', month: 'long', day: 'numeric' });
+  root.innerHTML = `<div class="wrap adm__in">
+    <div class="adm__head"><h1 class="h-l">Staff portal</h1><span>${esc(today)}</span></div>
+    <p class="adm__note">Concept portal. It shows what was submitted in this browser${samples ? ', plus ' + samples + ' sample people so it isn’t empty' : ''}. The live portal reads from the site’s database, so everyone on shift sees the same list.${samples ? ' <button class="u" type="button" data-action="adm" data-do="clear">Remove the samples</button>' : ''}</p>
+    <div class="adm__stats">${stats.map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+    <div class="adm__tabs" role="tablist">
+      <button type="button" role="tab" class="${ADM.tab === 'people' ? 'on' : ''}" data-action="adm" data-do="tab" data-v="people">People <small>${ppl.length}</small></button>
+      <button type="button" role="tab" class="${ADM.tab === 'activity' ? 'on' : ''}" data-action="adm" data-do="tab" data-v="activity">Activity <small>${ev.length}</small></button>
+    </div>
+    ${ADM.tab === 'people' ? `<div class="adm__tools">
+        <div class="cats">${['', ...STATUSES].map(s => `<button type="button" class="${ADM.filter === s ? 'on' : ''}" data-action="adm" data-do="filter" data-s="${s}">${s || 'Everyone'} <small>${s ? cnt(s) : ppl.length}</small></button>`).join('')}</div>
+        <div class="adm__find"><input type="search" id="adm-q" placeholder="Search name, email or phone" aria-label="Search people" value="${esc(ADM.q)}"><button class="btn btn-s btn-line" type="button" data-action="adm" data-do="csv">Copy as CSV</button></div>
+      </div>
+      <div class="adm__split"><div class="ptable" id="adm-list"></div><aside class="adm__detail" id="adm-detail" aria-live="polite"></aside></div>`
+    : `<div class="alog">${ev.length ? ev.map(e => { const p = ppl.find(x => x.id === e.pid); return `<div class="alog__row">
+          <span class="alog__when">${esc(fmtWhen(e.ts))}</span>
+          <span class="alog__kind${e.kind === 'Toast' ? ' is-wl' : ''}">${esc(e.kind)}</span>
+          <span class="alog__what"><b>${p ? esc(p.name) : 'No details left'}</b> ${esc(e.title)}<small>${esc(e.body)}</small></span>
+          ${p ? `<button class="u" type="button" data-action="adm" data-do="open" data-id="${p.id}">Open</button>` : '<span></span>'}
+        </div>`; }).join('') : '<p class="kempty">Nothing yet.</p>'}</div>`}
+  </div>`;
+  if (ADM.tab === 'people') { renderPeople(); $('#adm-q').addEventListener('input', e => { ADM.q = e.target.value.trim(); renderPeople(); }); }
+}
+
+function csvText() {
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const rows = [['Name', 'Email', 'Phone', 'Status', 'Latest', 'When', 'Notes']];
+  peopleList().forEach(p => { const e = eventsOf(p)[0]; rows.push([p.name, p.email, p.phone, p.status, e ? e.kind + ': ' + e.title : '', fmtWhen(p.last), p.notes]); });
+  return rows.map(r => r.map(q).join(',')).join('\n');
+}
+function adminAction(t) {
+  const d = t.dataset.do, p = STATE.people.find(x => x.id === t.dataset.id);
+  if (d === 'in') { STATE.staff = true; save(); renderAdmin(); window.scrollTo(0, 0); }
+  else if (d === 'out') { STATE.staff = false; save(); renderAdmin(); }
+  else if (d === 'clear') { STATE.people = STATE.people.filter(x => !x.sample); STATE.events = STATE.events.filter(x => !x.sample); ADM.sel = null; save(); renderAdmin(); renderInbox(); toast('Samples removed'); }
+  else if (d === 'tab') { ADM.tab = t.dataset.v; renderAdmin(); }
+  else if (d === 'filter') { ADM.filter = t.dataset.s; renderAdmin(); }
+  else if (d === 'open' && p) {
+    ADM.sel = p.id;
+    if (ADM.tab !== 'people') { ADM.tab = 'people'; ADM.filter = ''; ADM.q = ''; renderAdmin(); } else renderPeople();
+    if (!wide()) personSheet(p);
+  }
+  else if (d === 'status' && p) { p.status = t.dataset.s; save(); renderAdmin(); if (!wide() && OV.open === 'sheet') personSheet(p); toast(p.name + ' marked ' + p.status); }
+  else if (d === 'csv') {
+    const text = csvText(), n = peopleList().length;
+    const fallback = () => { sheetSet('Staff portal', 'People as CSV', `<p style="margin-bottom:14px">Select all of this and copy it into a spreadsheet.</p><label class="field"><span class="sr">CSV</span><textarea readonly style="min-height:320px;font-size:13.5px;white-space:pre">${esc(text)}</textarea></label>`, `<span></span><button class="btn btn-red" type="button" data-action="overlay-close">Done</button>`); delete $('#sheet').dataset.person; openOverlay('sheet'); };
+    try { navigator.clipboard.writeText(text).then(() => toast('Copied ' + n + ' ' + (n === 1 ? 'person' : 'people') + ' as CSV'), fallback); } catch (e) { fallback(); }
+  }
+}
+document.addEventListener('input', e => {
+  const t = e.target.closest('[data-adm-notes]'); if (!t) return;
+  const p = STATE.people.find(x => x.id === t.dataset.admNotes); if (p) { p.notes = t.value; save(); }
+});
+
+/* ---------- reserve panel and request forms ---------- */
+function sheetSet(label, title, body, foot) {
+  $('#sheet-label').textContent = label; $('#sheet-title').textContent = title;
+  $('#sheet-body').innerHTML = body; $('#sheet-foot').innerHTML = foot || '';
+  $('#sheet-body').scrollTop = 0;
+  delete $('#sheet').dataset.person;
+}
+const todayKey = () => dayKey(Date.now());
+const parseDay = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (k, n) => { const d = parseDay(k); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const daysBetween = (a, b) => Math.round((parseDay(b) - parseDay(a)) / 864e5);
+const niceDay = k => parseDay(k).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+
+/* Order online: say whether the kitchen is open, then hand over to Toast. Toast stays the ordering system. */
+function openOrder() {
+  const st = openState();
+  sheetSet('Toast', 'Order online', `
+    <div class="rstate is-${st.key}">${esc(st.text)}.${st.key === 'open' ? '' : '<small>You can still look at the menu on Toast. It takes orders when the kitchen is open.</small>'}</div>
+    <div class="rnote" style="margin-top:18px"><b>Orders go through Toast</b>It is the system the restaurant already uses. You choose your dishes there and pay there.</div>
+    <div class="rnote"><b>Ordering for a crowd?</b>Tell us the date and the headcount first. <a class="u" href="#catering" data-action="overlay-close">Catering and groups</a></div>
+    <p class="note" style="margin-top:18px">The button below opens Hom Mali's real Toast page in a new tab. Unlike the rest of this concept, an order placed there is a real order.</p>`,
+    `<a class="btn btn-line" href="tel:+13126643400"><svg class="ic"><use href="#i-tel"/></svg>Call</a><a class="btn btn-gold" id="order-go" href="${TOAST}" target="_blank" rel="noopener">Continue to Toast</a>`);
+  $('#order-go').addEventListener('click', () => { inboxAdd('Toast', 'Order online', 'Left the site to order on Toast.'); toast('Opening Toast in a new tab'); });
+  openOverlay('sheet');
+}
+
+/* request forms. Each one writes a row to the staff portal and shows what happens next. */
+function clearErrs(form) { $$('.field--err', form).forEach(f => f.classList.remove('field--err')); $$('.err', form).forEach(e => e.remove()); }
+function fieldErr(form, name, text) {
+  const f = form.elements[name].closest('.field'); f.classList.add('field--err');
+  const s = document.createElement('small'); s.className = 'err'; s.textContent = text; f.appendChild(s);
+}
+function validate(form) {
+  clearErrs(form); let ok = true;
+  $$('[required]', form).forEach(i => {
+    const bad = !i.value.trim() || (i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim()));
+    if (bad) { ok = false; fieldErr(form, i.name, i.type === 'email' && i.value.trim() ? 'That email address doesn’t look right.' : 'Please fill this in.'); }
+  });
+  return ok;
+}
+function bindForm(id, build) {
+  const form = $(id), orig = form.innerHTML;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(form).entries());
+    let ok = validate(form);
+    const r = build(v, form, ok);
+    if (!ok || !r) { const bad = $('.field--err input, .field--err select, .field--err textarea', form); if (bad) bad.focus(); toast('Check the fields marked in red'); return; }
+    inboxAdd(r.kind, r.title, r.body, r.person);
+    form.innerHTML = `<h2 class="h-m">${esc(r.done)}</h2>
+      <div class="ok-box" style="margin-top:14px"><b>${esc(r.title)}</b><br>${esc(r.next)}</div>
+      <p class="note" style="margin-top:14px">This is a concept, so nothing was emailed. On the real site this goes to ${esc(r.to)} and into the staff portal.</p>
+      <div class="btn-row" style="margin-top:20px"><a class="btn btn-ink" href="#admin">See it in the staff portal</a><button class="u" type="button" data-again>Send another</button></div>`;
+    form.scrollIntoView({ block: 'nearest' });
+  });
+  form.addEventListener('click', e => { if (e.target.closest('[data-again]')) { form.innerHTML = orig; setDateMins(); } });
+  form.addEventListener('input', e => { const f = e.target.closest('.field--err'); if (f) { f.classList.remove('field--err'); const s = $('.err', f); if (s) s.remove(); } });
+}
+function setDateMins() { $$('main input[type="date"]').forEach(i => { i.min = todayKey(); }); }
+
+bindForm('#cat-form', (v, form, ok) => {
+  if (!ok) return null;
+  const n = Number(v.guests);
+  return { kind: 'Catering request', title: v.type + ', ' + n + (n === 1 ? ' person' : ' people'), person: v, done: 'Request sent', to: 'the restaurant’s inbox',
+    body: niceDay(v.date) + '.' + (v.notes.trim() ? ' ' + v.notes.trim() : ''), next: 'We reply with a menu and a price. Nothing is ordered until you say yes.' };
+});
+bindForm('#contact-form', (v, form, ok) => {
+  if (!ok) return null;
+  return { kind: 'Message', title: v.about, person: v, done: 'Message sent', to: 'the restaurant’s inbox',
+    body: v.msg.trim(), next: 'We reply by email or phone.' };
+});
+
+function init() {
+  seedSamples();
+  renderFav(); renderQuotes(); renderInbox(); setDateMins();
+  setInterval(() => { if (currentPage === 'home' || currentPage === 'visit') renderStatus(); }, 60000);
+  route();
+}
+init();
+
+/* for the test harness */
+window.__hm = { STATE, MENU, HOURS, BREAK, chicagoNow, openState, todayKey, addDays, parseDay };
+
+})();
+</script>
+</body>
+</html>
